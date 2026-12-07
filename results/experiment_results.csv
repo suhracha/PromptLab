@@ -1,0 +1,1625 @@
+﻿question_id,category,question,prompting_strategy,response,response_time_seconds,word_count,status
+Q01,Computer Science,Explain the concept of object-oriented programming.,BASIC PROMPTING,"**Object-Oriented Programming (OOP)** is a computer programming model that organizes software design around **data**, or **objects**, rather than functions and logic. 
+
+To understand OOP, it helps to look at the real world. Almost everything around you can be thought of as an ""object."" A car, a dog, a bank account, and a television are all objects. Each object has **properties** (attributes or data) and **behaviors** (actions it can perform).
+
+*   **A Car (Object):**
+    *   *Properties (Data):* Color, brand, speed, fuel level.
+    *   *Behaviors (Functions):* Accelerate, brake, honk horn.
+
+In traditional programming, code was viewed as a linear list of instructions (functions) that manipulated data. OOP bundles data and the methods that operate on that data into self-contained units called **objects**.
+
+---
+
+### The Four Pillars of OOP
+
+OOP rests on four core concepts (often called principles):
+
+#### 1. Encapsulation (The ""Black Box"")
+Encapsulation is the practice of bundling data (variables) and methods (functions) that operate on that data within a single unit (an object), and restricting access to some of the object's components. 
+*   **Real-world example:** A smartphone. You don't need to know how the microchips and circuits work inside to use it. You just press the glass screen (an interface) to interact with it. 
+*   **In programming:** You hide the internal state of an object and only allow interaction through specific methods. This protects the data from accidental corruption.
+
+#### 2. Abstraction (Hiding Complexity)
+Abstraction is an extension of encapsulation. It means hiding complex implementation details and showing only the essential features of an object.
+*   **Real-world example:** Driving a car. You use the steering wheel, gas pedal, and brakes. You don't need to understand internal combustion, thermodynamics, or fuel injection to drive.
+*   **In programming:** You create a simple template (like a `Database` interface) that lets you save data using a simple `.save()` command, hiding the hundreds of lines of complex SQL code required to actually do it.
+
+#### 3. Inheritance (Code Reuse)
+Inheritance allows new classes to adopt the properties and methods of existing classes. This prevents you from having to rewrite the same code over and over.
+*   **Real-world example:** A `Vehicle` is a general concept. A `Car` and a `Truck` are both specific types of vehicles. They *inherit* basic vehicle traits (wheels, engine, ability to move) but add their own unique features (a truck has a truck bed; a car has a trunk).
+*   **In programming:** If you create a base class `Animal` with a `eat()` method, you can create a subclass `Dog` that automatically gets the `eat()` method without you having to code it again.
+
+#### 4. Polymorphism (Many Forms)
+Polymorphism means ""many shapes."" It allows different types of objects to be treated through the same interface, even if they perform the task in different ways.
+*   **Real-world example:** The command ""make a sound."" A dog will bark, a cat will meow, and a duck will quack. The command is the same, but the response depends on the object.
+*   **In programming:** You might have a `render()` function that works on various graphic objects. Calling `render()` on a `Circle` draws a circle, and calling it on a `Square` draws a square.
+
+---
+
+### Key Terminology
+
+*   **Class:** Think of a class as a **blueprint** or recipe. It defines what properties and behaviors objects of that type will have. (e.g., A `Car Blueprint`).
+*   **Object:** An instance of a class. If the class is the blueprint, the object is the **actual house** built from that blueprint. You can build many houses (objects) from one blueprint (class).
+
+---
+
+### Why Use OOP?
+
+1.  **Modularity:** Because code is written in separate objects, it is easy to maintain, debug, and update without breaking the whole program.
+2.  **Reusability:** Inheritance allows developers to reuse tested code (through classes).
+3.  **Scalability:** It is much easier to scale a large application when it is broken down into smaller, manageable objects.
+4.  **Security:** Encapsulation keeps sensitive data hidden and safe from unintended modifications.
+
+*Popular OOP languages include Java, C++, Python, C#, and JavaScript.*",4.3,671,SUCCESS
+Q01,Computer Science,Explain the concept of object-oriented programming.,ROLE-BASED PROMPTING,"Come on in, grab a seat, and let’s talk about one of the most fundamental concepts in computer science: **Object-Oriented Programming**, or **OOP** for short. 
+
+When beginners first hear ""Object-Oriented Programming,"" it sounds like some heavy academic jargon. But don't worry—at its core, OOP is just a way of organizing your code so that it mimics the real world. 
+
+Think of it like building with Lego bricks. Instead of writing one massive, tangled block of instructions, you build small, independent pieces (objects) and snap them together to make something amazing.
+
+Let’s break this down using three main ideas: **Real-World Modeling**, **Classes vs. Objects**, and **The Four Pillars**.
+
+---
+
+### 1. The Real-World Analogy: Think in ""Objects""
+
+In the real world, everything around you is an ""object."" Your smartphone is an object. Your dog is an object. Your car is an object. 
+
+Every object has two things:
+1. **What it *has* (Properties or Attributes):** A car has a color, a brand, and a current speed.
+2. **What it *can do* (Behaviors or Methods):** A car can accelerate, brake, and honk its horn.
+
+Before OOP, programming was mostly just a list of instructions telling the computer: *""Do step 1, do step 2, do step 3.""* With OOP, we shift our thinking. We say: *""Let's create digital objects and have them talk to each other.""*
+
+---
+
+### 2. The Blueprint and the House: Classes vs. Objects
+
+This is the most important distinction to master:
+
+* **A Class is a Blueprint.** It’s just the design. 
+* **An Object is the Actual Thing** built from that blueprint.
+
+Imagine you want to build houses in a new neighborhood. You don't just start randomly hammering wood together. First, an architect draws a **Blueprint** (the **Class**). This blueprint says every house must have a front door, a kitchen, and a roof, and it must have the ability to turn on lights.
+
+Once you have that blueprint, you can build ten different houses (the **Objects**). House #1 might be painted blue, and House #2 might be painted red, but they were both built from the exact same blueprint.
+
+In code, it looks a little bit like this (in plain English):
+
+```text
+CLASS: Dog
+  - Properties (What it has): name, breed, age
+  - Behaviors (What it can do): bark(), eat()
+
+-- Now, let's create actual Dogs (Objects) --
+my_dog = Dog(name=""Buddy"", breed=""Golden Retriever"", age=3)
+neighbor_dog = Dog(name=""Max"", breed=""Bulldog"", age=5)
+```
+`Buddy` and `Max` are two distinct objects, but they both belong to the `Dog` class.
+
+---
+
+### 3. The Superpowers of OOP (The Four Pillars)
+
+As you get more comfortable with programming, you'll hear about the ""Four Pillars"" of OOP. Don't let the fancy names scare you; they are actually very logical.
+
+#### A. Encapsulation (The Capsule)
+Think of this like a medical capsule. Inside, there’s medicine, but the plastic shell hides it from the outside world. 
+In programming, **encapsulation** means bundling the data (properties) and the actions (methods) inside the object, and hiding the complicated internal workings. 
+* *Real-world example:* You don't need to know *how* your car's engine mixes fuel and oxygen to drive it. You just need to know that pressing the gas pedal makes it go. The engine's inner workings are *encapsulated*.
+
+#### B. Inheritance (Family Traits)
+Just like you might inherit your eye color from your parents, coding objects can inherit traits from ""parent"" objects. This saves you from writing the same code over and over again.
+* *Real-world example:* Imagine you write a class called `Animal` that has properties like `eat()` and `sleep()`. Instead of writing those for every single animal, you create a `Cat` class and a `Dog` class that **inherit** from `Animal`. Now, cats and dogs automatically know how to eat and sleep without you rewriting that code.
+
+#### C. Polymorphism (Many Forms)
+This is a big Greek word that just means ""taking many forms."" It means the same command can do different things depending on which object is using it.
+* *Real-world example:* Imagine you have a command called `make_sound()`. If you give that command to a `Cat`, it meows. If you give that command to a `Duck`, it quacks. The command is the same, but the behavior adapts to the specific object.
+
+#### D. Abstraction (Hiding the Mess)
+Abstraction is closely related to encapsulation. It means taking a complex system and simplifying it for the user by hiding unnecessary details.
+* *Real-world example:* When you turn on your TV with a remote, you press the ""Power"" button. You don't need to understand circuit boards and infrared signals. The remote provides a simple *abstraction* of a very complex machine.
+
+---
+
+### Why do we use OOP?
+
+1. **Reusability:** Once you write a `Car` class, you can reuse it in 100 different video games or apps without rewriting the code.
+2. **Maintainability:** If something breaks, you know exactly which ""object"" to fix, rather than hunting through thousands of lines of chaotic code.
+3. **Teamwork:** It allows big teams of programmers to work on different objects at the same time without stepping on each other's toes.
+
+Does that help clear the fog? Think of OOP simply as **organizing your code into smart, reusable bundles that mirror the real world.** 
+
+What questions do you have?",4.98,871,SUCCESS
+Q01,Computer Science,Explain the concept of object-oriented programming.,FEW-SHOT PROMPTING,"Definition: Object-oriented programming is a method of computer programming using classes and objects.
+
+Explanation: It allows developers to group related data and actions together into individual units called objects. This makes the code easier to organize, reuse, and update as a project grows.
+
+Example: A video game where every character is an object with its own health points and abilities.",1.27,60,SUCCESS
+Q02,Computer Science,What is a database management system?,BASIC PROMPTING,"A **Database Management System (DBMS)** is a software application that interacts with end-users, applications, and the database itself to capture and analyze data. It serves as an interface between the database and its end-users or programs, allowing users to retrieve, update, and manage how the information is organized and optimized.
+
+In short, think of a DBMS as the **operating system for a database**. Without it, you would need to write custom computer programs just to store, secure, and retrieve data from a collection of files.
+
+---
+
+### Key Functions of a DBMS
+A DBMS provides several core services to make data management efficient:
+1. **Data Storage and Retrieval:** It allows users to store data, update it, and retrieve it quickly using queries (usually in a language like SQL).
+2. **Data Security:** It ensures that only authorized users can access sensitive data by enforcing authentication and access controls.
+3. **Concurrency Control:** When multiple users or programs try to access or change the same data at the same time, the DBMS ensures they don't interfere with each other (preventing conflicts and data corruption).
+4. **Data Integrity:** It enforces rules (constraints) to ensure that the data entered into the database is accurate and reliable.
+5. **Backup and Recovery:** If the system crashes, the DBMS provides tools to restore the database to a consistent state without losing data.
+
+---
+
+### Popular Types of DBMS
+Different types of DBMS are designed to handle different types of data structures:
+
+* **Relational DBMS (RDBMS):** The most common type. Data is stored in tables with rows and columns (like a spreadsheet). They use SQL (Structured Query Language).
+  * *Examples:* MySQL, PostgreSQL, Oracle, Microsoft SQL Server.
+* **Non-Relational DBMS (NoSQL):** Designed for unstructured or semi-structured data. Data might be stored as documents, key-value pairs, graphs, or wide-column stores.
+  * *Examples:* MongoDB, Redis, Cassandra, Neo4j.
+* **Distributed DBMS:** A database stored across multiple physical locations or computers, managed by a single DBMS.
+* **Cloud DBMS:** A DBMS that runs on a cloud computing platform (like Amazon Web Services or Google Cloud), often offered as a managed service.
+
+---
+
+### Why Use a DBMS? (Benefits)
+* **Reduced Data Redundancy:** Centralized data storage reduces the duplication of data.
+* **Better Data Sharing:** Authorized users across an organization can access the same data simultaneously.
+* **Scalability:** It can easily handle growing amounts of data and traffic.
+* **Independence:** Application programs are separated from the physical details of how data is stored, meaning you can change the storage hardware without rewriting your software.",2.56,419,SUCCESS
+Q02,Computer Science,What is a database management system?,ROLE-BASED PROMPTING,"Welcome to class! Take a seat. Today, we are going to talk about one of the most fundamental concepts in computer science: the **Database Management System**, or **DBMS** for short. 
+
+To a beginner, this term sounds a bit intimidating. But by the time we finish this chat, you’ll realize you interact with them every single day.
+
+Let’s break it down.
+
+---
+
+### 1. The Analogy: The Messy Desk vs. The Filing Cabinet
+
+Imagine you have a small business, and you keep track of your customers on random sticky notes scattered all over your desk. 
+
+* If you need to find Sarah's phone number, you have to dig through a messy pile of paper. 
+* If Sarah moves and you need to update her address, you have to find the exact sticky note, throw it away, and write a new one. 
+* If your cat knocks over your desk, your data is ruined. And if a coworker comes over to help, they have no idea where anything is.
+
+Now, replace that messy desk with a **modern filing cabinet** that has locked drawers, alphabetized folders, and a strict rulebook on how to file things. 
+
+In the computer world, **that smart filing cabinet is a Database Management System (DBMS).**
+
+---
+
+### 2. What is a DBMS, Officially?
+
+Put simply, a **Database Management System** is a piece of software designed to store, retrieve, and manage data in a secure and organized way. 
+
+Think of it as the middlemen between **you (the user)** and your **data (the information)**. 
+
+Instead of writing complicated code every time you want to save a user's password or check a product's price, you just ask the DBMS to do it for you, and it handles the heavy lifting behind the scenes.
+
+---
+
+### 3. Real-World Examples
+
+You use a DBMS every single day without realizing it:
+
+* **Netflix:** When you open Netflix, a DBMS holds the massive list of movies, knows which episode of *Stranger Things* you watched last, and recommends what to watch next.
+* **Online Shopping (like Amazon):** A DBMS keeps track of how many pairs of shoes are left in stock. When you buy the last pair, the DBMS instantly updates the inventory from ""1 left"" to ""Out of Stock"" so nobody else can buy it.
+* **Your Smartphone Contacts:** When you add a new friend’s phone number, the contacts app uses a mini-DBMS stored right on your phone to save that name, number, and email securely.
+
+---
+
+### 4. Why Do We Need a DBMS? (The Benefits)
+
+Before DBMSs existed, programmers just saved data in plain text files. It was a nightmare. Here is why a DBMS is so much better:
+
+1. **Organization:** Data is usually stored in tables (like giant Excel spreadsheets) with rows and columns, making it super easy to search.
+2. **Security:** You can give some people permission to *read* data, but block them from *deleting* it. (Think of a bank teller who can check your balance, but can't change it arbitrarily).
+3. **No Duplicates:** A good DBMS makes sure you don't accidentally save the same customer profile three times.
+4. **Backup and Recovery:** If the computer crashes, the DBMS has built-in safety nets to make sure your data isn't lost forever.
+
+---
+
+### Summary for your Notes
+
+* **Data:** Just raw facts (like ""John Doe"" or ""$5.99"").
+* **Database:** A collection of this data, organized neatly.
+* **DBMS (Database Management System):** The software program that lets you create, search, update, and protect that database.
+
+Any questions? No? Great. Next week, we’ll look at how to actually write a query to talk to one of these systems. Class dismissed!",3.89,606,SUCCESS
+Q02,Computer Science,What is a database management system?,FEW-SHOT PROMPTING,"Definition: A database management system (DBMS) is software designed to store, retrieve, and manage data.
+
+Explanation: It acts as an interface between the user and the database, making it easy to organize and secure information. Users can easily add, update, or search through large amounts of data without needing to know how the data is physically stored.
+
+Example: MySQL and Microsoft Access.",0.97,62,SUCCESS
+Q03,Computer Science,Explain how an operating system works.,BASIC PROMPTING,"At its core, an **Operating System (OS)** is the most important software that runs on a computer. It acts as the **bridge between the computer’s hardware** (the physical components like the CPU, memory, and hard drive) and the **user** (you, running applications like a web browser or a game).
+
+If hardware is an orchestra, the operating system is the conductor. 
+
+Here is a breakdown of how an operating system works, its main roles, and how it manages your computer.
+
+---
+
+### 1. The Core Layers of a Computer System
+To understand the OS, it helps to look at the computer as a layered cake:
+1. **Hardware:** The physical parts (CPU, RAM, Hard Drive, GPU, Keyboard).
+2. **Operating System:** (Windows, macOS, Linux, iOS, Android) Manages the hardware.
+3. **Applications:** Programs you use (Chrome, Photoshop, Spotify, Word).
+4. **The User:** You.
+
+Without an OS, you would have to write complex computer code just to make the screen turn on or save a file to a hard drive. The OS hides that complexity behind a friendly graphical user interface (GUI) with icons, windows, and mice.
+
+---
+
+### 2. The Main Jobs of an Operating System
+
+An operating system performs four primary functions:
+
+#### A. Resource Management (Hardware)
+The OS acts as a traffic cop for the computer's physical resources:
+* **The CPU (Central Processing Unit):** The OS decides which program gets to use the processor and for how long. It rapidly switches between programs (multi-tasking) so it *feels* like everything is happening at once.
+* **Memory (RAM):** The OS allocates temporary workspace to open programs. When you close a program, the OS reclaims that memory for other uses. If you run out of RAM, the OS might use a portion of the hard drive as ""virtual memory.""
+* **Storage Devices:** It organizes data into files and folders on your hard drive or SSD so they can be easily found and retrieved.
+
+#### B. Process Management (Running Programs)
+A ""process"" is a program that is currently running. The OS is responsible for:
+* Starting, pausing, and stopping programs.
+* Handling **crashes**. If a program freezes, the OS can ""kill"" that specific process without shutting down the entire computer.
+
+#### C. Providing a User Interface (UI)
+The OS provides the way humans interact with the machine. This can be:
+* **Graphical User Interface (GUI):** Icons, windows, and mouse pointers (Windows, macOS).
+* **Command Line Interface (CLI):** Typing text commands (Linux terminal, Windows Command Prompt).
+
+#### D. Device Drivers and Input/Output (I/O)
+How does Windows know how to talk to your HP printer, your Logitech mouse, or your Bluetooth headphones? 
+* The OS uses **drivers**, which are small software translators. The driver tells the OS how to communicate with a specific piece of hardware, allowing different brands of hardware to work seamlessly on your computer.
+
+#### E. Security and Access Control
+The OS keeps your computer safe by:
+* Managing user accounts and passwords.
+* Preventing one program from snooping on or interfering with the memory of another program (memory protection).
+* Controlling access to the internet and local files via firewalls and permissions.
+
+---
+
+### 3. How the OS Boots Up (The Boot Process)
+Have you ever wondered what happens the exact second you press the power button?
+
+1. **The Power-On:** Electricity flows to the motherboard, waking up a small, permanent chip containing the **BIOS/UEFI**.
+2. **POST (Power-On Self-Test):** The BIOS checks if the RAM, keyboard, and storage drives are working properly.
+3. **Finding the OS:** The BIOS looks at the storage drive (SSD/HDD) for the **bootloader**, a tiny program that knows how to load the actual operating system.
+4. **Loading into RAM:** The bootloader copies the core of the operating system—called the **Kernel**—from the hard drive into the computer’s fast memory (RAM).
+5. **Handover:** The Kernel takes control, initializes the hardware drivers, starts the user interface, and waits for your command. 
+
+---
+
+### Summary
+An operating system takes the raw, dumb power of silicon, copper, and electricity and turns it into a useful tool. By managing **memory**, **hardware**, **security**, and **software**, it allows you to listen to music, type documents, and browse the web all at the same time without the computer crashing. 
+
+*Common examples:* **Microsoft Windows** (PCs), **macOS** (Apple computers), **Linux** (servers/developers), **Android** (phones), and **iOS** (iPhones).",3.99,714,SUCCESS
+Q03,Computer Science,Explain how an operating system works.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to tackle a fundamental question in computer science: **How does an operating system (we’ll call it an OS) actually work?**
+
+To understand this, I want you to imagine a large, busy restaurant. 
+
+You (the user) are the customer. You want to eat a meal (run a program, like a video game or a web browser). In the kitchen, you have raw ingredients and heavy equipment—this is the computer’s hardware (the CPU, memory, hard drive, and screen). 
+
+Can you, the customer, just walk into the kitchen, grab a pan, and start cooking? Absolutely not. That would be chaos! 
+
+Instead, you need a **Restaurant Manager**. The manager takes your order, tells the chefs what to cook, makes sure the food comes out safely, and ensures that everyone gets a table. 
+
+**An Operating System is the Manager of your computer.**
+
+---
+
+### What does the OS actually do?
+
+Without an operating system, a computer is just an expensive paperweight made of silicon and metal. The OS breathes life into it. It has three main jobs:
+
+#### 1. It manages the Hardware (The Kitchen Equipment)
+Your computer has a brain (the CPU), short-term memory (RAM), and storage (an SSD or hard drive). Programs constantly need to use these resources. 
+
+If three programs all try to use the CPU at the exact same millisecond, the computer would crash. The OS acts like an air traffic controller. It juggles tasks so fast that it *looks* like your computer is doing everything at once. 
+* **Example:** While you are typing a paper in Microsoft Word, you are also listening to Spotify and downloading a game. The OS rapidly switches the CPU’s attention between all three tasks millions of times a second so that your music doesn't stutter while you type.
+
+#### 2. It provides a User Interface (The Menu and Waiter)
+Computers speak in binary—long strings of 1s and 0s. You don't want to type 1s and 0s to open YouTube. 
+
+The OS translates your human actions (clicking a mouse, tapping a screen, pressing a key) into computer commands, and then translates the computer's response back into something you can understand (images on a screen, sound from speakers).
+* **Example:** When you click the ""Trash Can"" or ""Recycle Bin"" icon, the OS translates that click into a command that tells the hard drive to delete a file. 
+
+#### 3. It runs Applications (The Kitchen Staff)
+An OS provides a stable platform for apps to run on. Whether you are using Windows, macOS, Linux, Android, or iOS, the OS gives app developers a standard set of ""rules"" to build their software. 
+* **Example:** Because the Windows OS handles how printing works, Zoom doesn't need to know how every printer in the world works. Zoom just tells the Windows OS, ""Hey, print this,"" and the OS figures out the rest.
+
+---
+
+### A Quick Summary
+
+To put it simply:
+* **Hardware** is the body (the chips, screen, and keyboard).
+* **Applications** are the tools (games, browsers, word processors).
+* **The Operating System** is the mind that connects them, making sure everything runs smoothly, securely, and without stepping on each other's toes.
+
+Common examples you already use every day include **Microsoft Windows, Apple's macOS and iOS, and Google's Android**.
+
+Any questions before we move on to how memory management works?",3.47,562,SUCCESS
+Q03,Computer Science,Explain how an operating system works.,FEW-SHOT PROMPTING,"Definition: An operating system is the main software that manages a computer's hardware and software resources.
+
+Explanation: It acts as a middleman between the user and the computer's physical components. It ensures that different programs can run at the same time without interfering with each other by managing memory, processor time, and storage.
+
+Example: Microsoft Windows and Apple macOS.",0.9,59,SUCCESS
+Q04,Artificial Intelligence,What is artificial intelligence?,BASIC PROMPTING,"**Artificial Intelligence (AI)** refers to the simulation of human intelligence in machines that are programmed to think, learn, adapt, and solve problems. 
+
+In simple terms, it is the science of making computers and machines do things that traditionally require human cognition—such as understanding language, recognizing images, making decisions, and playing games.
+
+Here is a breakdown of what AI is, how it works, and its different types:
+
+---
+
+### 1. How Does AI Work?
+Unlike traditional computer programs, which follow a strict, pre-written set of rules to get a specific output, AI systems work by processing massive amounts of data and looking for patterns. 
+* **Data:** AI needs data to learn (e.g., millions of photos of cats to learn what a cat looks like).
+* **Algorithms:** These are sets of mathematical instructions and rules that tell the computer how to analyze the data.
+* **Feedback Loops:** As the AI makes mistakes or gets things right, it adjusts its internal settings to improve its accuracy over time.
+
+### 2. Key Subfields of AI
+AI is a broad umbrella term that includes several specialized technologies:
+* **Machine Learning (ML):** A subset of AI where computers are trained to learn from data without being explicitly programmed for every single task. 
+* **Deep Learning:** A more advanced type of machine learning inspired by the human brain. It uses multi-layered ""neural networks"" to process complex data like speech, images, and video.
+* **Natural Language Processing (NLP):** The ability of computers to understand, interpret, and generate human language (e.g., ChatGPT, Siri, Google Translate).
+* **Computer Vision:** The ability of machines to ""see"" and interpret visual information from the world (e.g., facial recognition, self-driving car cameras).
+
+### 3. Types of AI
+AI is generally categorized in two ways:
+
+* **By Capability:**
+  * **Narrow AI (Weak AI):** AI designed to perform a *single* specific task (e.g., playing chess, recommending movies on Netflix, or driving a car). **All current AI is Narrow AI.**
+  * **Artificial General Intelligence (AGI) (Strong AI):** A hypothetical future AI that would possess the ability to understand, learn, and apply knowledge across *any* intellectual domain, just like a human. (This does not exist yet).
+  * **Artificial Superintelligence (ASI):** A theoretical future stage where AI surpasses human intelligence across all fields.
+
+* **By Function:**
+  * Reactive machines (no memory, like IBM’s Deep Blue chess computer).
+  * Limited memory (uses past data to make decisions, like self-driving cars).
+  * Theory of mind (understanding human emotions and beliefs—still theoretical).
+  * Self-awareness (AI that has consciousness—pure science fiction for now).
+
+### 4. Everyday Examples of AI
+You likely interact with AI every single day without realizing it:
+* **Recommendation algorithms** on Netflix, YouTube, and Spotify.
+* **Virtual assistants** like Siri, Alexa, and Google Assistant.
+* **Fraud detection** systems used by banks.
+* **Predictive text** and spam filters in your email.
+* **Generative AI tools** like ChatGPT (text) and Midjourney (images).
+
+### Summary
+Ultimately, AI is a tool designed to augment human capability, automate tedious tasks, and help us process information at a scale and speed that humans cannot achieve on their own.",3.15,512,SUCCESS
+Q04,Artificial Intelligence,What is artificial intelligence?,ROLE-BASED PROMPTING,"Come on in, grab a seat, and welcome to your very first lecture. Today, we are tackling a term you hear *everywhere* in the news, in movies, and on your phone: **Artificial Intelligence**, or **AI** for short. 
+
+Don't let the futuristic-sounding name intimidate you. As a computer scientist, I like to break things down to their simplest parts. So, let’s strip away the Hollywood sci-fi hype of killer robots and look at what AI actually is.
+
+### The Core Definition
+
+In the simplest terms: **Artificial Intelligence is the science of making computers do things that normally require human intelligence.**
+
+Notice the two words:
+1. **Artificial:** Made by humans, not natural.
+2. **Intelligence:** The ability to learn, reason, solve problems, and understand the world.
+
+So, standard computers are really good at doing exactly what we tell them to do, step-by-step. They are like a strict calculator. But an *AI* computer doesn't just follow a strict script; it learns from experience, recognizes patterns, and makes decisions on its own.
+
+---
+
+### A Simple Example: The Recipe vs. The Chef
+
+To understand the difference between a traditional computer program and AI, let's use a cooking analogy.
+
+*   **A Normal Computer Program (The Recipe):** 
+    Imagine you are baking a cake. You follow a recipe: *Add 2 cups of flour, add 1 cup of sugar, stir for 2 minutes, bake at 350 degrees.* If you follow the steps, you get a cake. But if the flour is bad, the computer doesn't know—it just blindly follows the steps.
+*   **Artificial Intelligence (The Human Chef):** 
+    Now, imagine an experienced chef. The chef tastes the batter and thinks, *""Hmm, this needs a little more sugar.""* The chef has *learned* from past mistakes, can recognize flavors, and can adapt to new situations. 
+
+AI is like trying to teach a computer to be that chef.
+
+---
+
+### Real-World Examples You Already Use
+
+You actually interact with AI every single day without realizing it. Here are three common examples:
+
+1. **Netflix or Spotify Recommendations:** 
+   Have you ever wondered how Netflix knows what movie you want to watch next? It uses AI. It looks at what you’ve watched in the past, compares it to millions of other users, and says, *""People who liked Spider-Man also liked this show.""* It's learning your tastes.
+2. **Auto-Correct and Predictive Text:** 
+   When you are typing a text message and your phone guesses the next word you want to type, that’s AI. It has read billions of sentences to figure out how human language flows.
+3. **GPS Navigation (like Google Maps):** 
+   If there is suddenly a massive traffic jam ahead, your GPS instantly reroutes you. It is processing live data from thousands of other cars to make a smart decision in real time.
+
+---
+
+### How Does It Actually Work? (The 30-Second Version)
+
+You might wonder: *How do we actually put intelligence into a hunk of metal and plastic?*
+
+The secret sauce is **Data** and **Learning**. 
+
+Instead of programming a computer with hard rules (""A cat has pointy ears and whiskers""), we feed the computer *thousands* of pictures of cats. We tell it, ""These are cats."" The computer looks at all of them, finds the common patterns (oh, pointy ears, whiskers, fur), and builds its own internal rulebook. 
+
+When you show it a new picture, it uses that learned rulebook to guess: *""That's a cat with 95% certainty!""* That process is called **Machine Learning**.
+
+---
+
+### Summary for your Notes
+
+If a friend asks you what you learned in class today, just tell them this:
+
+> **Artificial Intelligence is technology that allows machines to learn from data, solve problems, and make decisions, much like humans do.**
+
+It’s not magic—it’s math, massive amounts of data, and clever programming. 
+
+Any questions so far? No? Excellent. Next week, we’ll talk about how these machines actually ""learn."" Class dismissed!",4.25,638,SUCCESS
+Q04,Artificial Intelligence,What is artificial intelligence?,FEW-SHOT PROMPTING,"Definition: Artificial intelligence is a branch of computer science that creates machines capable of thinking and learning like humans.
+
+Explanation: These systems are designed to analyze data, recognize patterns, and solve problems automatically. They improve their performance over time without needing constant human intervention.
+
+Example: Virtual assistants like Apple's Siri and Amazon's Alexa.",1.16,53,SUCCESS
+Q05,Artificial Intelligence,Explain the difference between machine learning and deep learning.,BASIC PROMPTING,"At a high level, **deep learning is a specialized subset of machine learning**. 
+
+To understand the difference, it helps to view it as a set of Russian nesting dolls: **Artificial Intelligence (AI)** is the largest category, **Machine Learning (ML)** is a subset inside AI, and **Deep Learning (DL)** is a subset inside Machine Learning.
+
+Here is a breakdown of the key differences between Machine Learning and Deep Learning based on how they work, the data they need, and how they are used.
+
+---
+
+### 1. Feature Engineering (How they learn)
+The biggest technical difference lies in how algorithms process data to make decisions.
+
+*   **Machine Learning (Requires Human Intervention):** 
+    In traditional ML, a human expert must manually tell the algorithm what features to look for to solve a problem. 
+    * *Example:* If you want an ML program to distinguish between cars and bicycles, you must explicitly define the features: ""cars have four wheels, windshields, and headlights; bicycles have two pedals, handlebars, and a chain."" If the algorithm makes a mistake, a human has to adjust the features.
+*   **Deep Learning (Automated Feature Extraction):** 
+    Deep learning uses artificial neural networks inspired by the human brain. It can ingest raw data (like thousands of unlabelled images) and figure out on its own what features matter, without human guidance.
+    * *Example:* Feed a deep learning model thousands of pictures of cars and bikes, and it will automatically learn that cars have wheels and windshields, and bicycles have pedals. 
+
+### 2. Data Requirements
+*   **Machine Learning:** Works well with **small to medium datasets**. It can still achieve high accuracy even when data is limited.
+*   **Deep Learning:** Requires **massive amounts of data** to function accurately. Because it has to learn the features from scratch, it needs millions of examples to recognize patterns reliably.
+
+### 3. Hardware and Computing Power
+*   **Machine Learning:** Can run on standard computers (CPUs) because the computational complexity is relatively low.
+*   **Deep Learning:** Requires high-end computing power, specifically **GPUs (Graphics Processing Units)** and TPUs, because processing multi-layered neural networks requires performing billions of matrix multiplications simultaneously.
+
+### 4. Training Time
+*   **Machine Learning:** Generally trains relatively quickly—taking anywhere from a few seconds to a few hours.
+*   **Deep Learning:** Training can take days, weeks, or even months due to the complexity of the models and the sheer volume of data.
+
+---
+
+### Summary Table
+
+| Feature | Machine Learning | Deep Learning |
+| :--- | :--- | :--- |
+| **Data Needed** | Small to Medium | Massive |
+| **Feature Engineering** | Manual (done by humans) | Automated (done by the model) |
+| **Hardware** | Standard CPU | High-performance GPU / TPU |
+| **Training Time** | Fast (seconds to hours) | Slow (days to weeks) |
+| **Interpretability** | Easier to understand *why* it made a decision (""Black Box"") | Harder to trace *why* it made a decision (""Black Box"") |
+| **Examples** | Spam filters, linear regression, random forests | Facial recognition, self-driving cars, ChatGPT (LLMs) |
+
+---
+
+### Real-World Examples
+
+*   **Machine Learning in Action:** **Predicting house prices.** You feed the algorithm structured data (square footage, number of bedrooms, zip code), and it uses regression algorithms to predict the price.
+*   **Deep Learning in Action:** **Voice assistants (like Siri or Alexa).** They take raw, unstructured audio waves, pass them through deep neural networks, and accurately translate human speech into text and commands.",3.04,569,SUCCESS
+Q05,Artificial Intelligence,Explain the difference between machine learning and deep learning.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to tackle a question that I get asked all the time by students, tech enthusiasts, and even industry professionals: **What is the difference between machine learning and deep learning?**
+
+To understand this, I want you to imagine we are building a computer program to do something very simple: **recognize whether a photo contains a cat or a dog.**
+
+Let's break down the two concepts using this example.
+
+---
+
+### 1. Machine Learning (ML): The Smart Student
+
+**Machine Learning** is a broad subfield of Artificial Intelligence (AI). The core idea here is that instead of explicitly writing rules for a computer to follow, we **train** the computer using data, allowing it to learn from its mistakes.
+
+However, traditional Machine Learning has a catch: **It needs human help to know *what* to look at.**
+
+Back to our cat vs. dog example. If we use standard Machine Learning, the computer doesn't just look at the raw photo. As the programmer, I have to step in and give the computer a checklist of features to look for. I have to tell it:
+* *Check if the animal has pointy ears.*
+* *Check the shape of the nose.*
+* *Measure the length of the tail.*
+
+I feed hundreds of photos of cats and dogs into the ML algorithm, along with these handcrafted rules. The algorithm crunches the numbers and figures out the statistical pattern (e.g., ""Ah, pointy ears + whiskers usually equals a cat""). 
+
+**The takeaway for ML:** It is powerful, but it relies heavily on **human feature engineering**—meaning humans have to do the heavy lifting of figuring out what information is important.
+
+---
+
+### 2. Deep Learning (DL): The Autonomous Prodigy
+
+**Deep Learning** is a specialized subset of Machine Learning. It is inspired by the structure and function of the human brain, using what we call **Artificial Neural Networks**. 
+
+The word ""deep"" refers to the many ""layers"" of these networks. 
+
+If we use Deep Learning to solve our cat vs. dog problem, my job as a programmer becomes much easier—and much lazier! I don't give the computer a checklist of features. I don't tell it about ears, noses, or tails. 
+
+Instead, I simply dump **raw data** (thousands of unfiltered photos of cats and dogs) into the deep learning model and tell it: *""Figure out which is which.""*
+
+Here is what happens inside those ""deep"" layers:
+* **Layer 1** might figure out basic edges and lines in the photo.
+* **Layer 2** combines those lines to recognize simple shapes (like curves or triangles).
+* **Layer 3** combines shapes to recognize parts of the animal (like an eye or a paw).
+* **Final Layers** put it all together to recognize the whole animal: ""This is a cat.""
+
+The network learns the important features **all by itself**.
+
+---
+
+### Summary: The Analogy
+
+Think of it this way:
+
+* **Machine Learning** is like teaching a child to recognize a bicycle. You have to point out specific features: *""See these two wheels? See this chain? See these handlebars? That's a bike.""* The next time the child sees a bike, they look for those specific things you taught them.
+* **Deep Learning** is like showing a toddler thousands of pictures of bicycles, cars, and trucks without saying a word. Eventually, the toddler's brain naturally wires itself to recognize a bicycle on its own, without you ever defining what a ""wheel"" or ""handlebar"" is.
+
+### When do we use which?
+
+* **Machine Learning** is great when you don't have massive amounts of data, or when computing power is limited. It's used in things like predicting house prices or filtering spam emails.
+* **Deep Learning** requires massive amounts of data and serious computing power (often powerful graphics cards), but it is unmatched when dealing with complex, messy data like human speech, translating languages, self-driving cars, and facial recognition.
+
+Are there any questions before we move on to how neural networks actually process numbers?",3.91,663,SUCCESS
+Q05,Artificial Intelligence,Explain the difference between machine learning and deep learning.,FEW-SHOT PROMPTING,"Definition: Machine learning is a type of artificial intelligence where computers learn from data, and deep learning is an advanced subset of machine learning.
+Explanation: Traditional machine learning requires humans to guide the learning process by pointing out specific features in the data. Deep learning uses complex artificial neural networks inspired by the human brain to automatically discover patterns and solve problems on its own.
+Example: Email spam filters use machine learning, while facial recognition on smartphones uses deep learning.",1.03,80,SUCCESS
+Q06,Artificial Intelligence,What is a neural network?,BASIC PROMPTING,"At its simplest, a **neural network** (specifically, an *artificial* neural network) is a computer system inspired by the human brain. It is a subset of machine learning and the foundational technology behind modern **Artificial Intelligence (AI)**, powering things like ChatGPT, self-driving cars, facial recognition, and language translation.
+
+Here is a breakdown of how it works, why it's useful, and its basic structure.
+
+---
+
+### 1. The Biological Inspiration
+Your brain contains roughly 86 billion neurons connected by synapses. When you learn something, the connections between these neurons strengthen or weaken. 
+
+An artificial neural network mimics this. It consists of thousands or millions of artificial ""nodes"" (or ""neurons"") arranged in software, connected by mathematical pathways that pass data back and forth.
+
+### 2. How a Neural Network is Structured
+A standard neural network consists of three types of layers:
+
+1. **The Input Layer:** This is where the network takes in data. For example, if the network is looking at a photo, the input layer receives the pixel values (colors and brightness).
+2. **Hidden Layers:** These are the layers in between the input and output. This is where the ""thinking"" happens. 
+   * In a deep network (hence the term **Deep Learning**), there are many hidden layers. 
+   * Early hidden layers might detect simple patterns (like edges and lines in an image). Later layers combine those lines to detect complex features (like eyes, noses, or wheels).
+3. **The Output Layer:** This gives the final answer. For example, a percentage rating of how likely the photo is to be a ""Cat"" vs. a ""Dog.""
+
+### 3. How It Learns (Training)
+A neural network doesn't start off smart; it learns through trial and error, much like a child learning to ride a bike.
+
+* **Step 1: The Guess:** You feed data into the network (e.g., a picture of a cat). The network makes a random guess because it doesn't know what it is yet (e.g., ""It's 80% a hotdog"").
+* **Step 2: Measuring the Error:** A mathematical function calculates how wrong the guess was (the ""loss function"").
+* **Step 3: Backpropagation:** The network works backward through its layers, tweaking the strength of the connections (called **weights** and **biases**) between the neurons to make a better guess next time.
+* **Step 4: Repeat:** This process is repeated millions of times with massive amounts of data until the network's guesses are consistently accurate.
+
+### 4. Real-World Examples
+Neural networks are used everywhere you look today:
+* **Computer Vision:** Self-driving cars use them to instantly recognize pedestrians, traffic lights, and other cars.
+* **Natural Language Processing (NLP):** Large Language Models (like the one answering this prompt) use neural networks to predict the next best word in a sentence, allowing them to converse naturally.
+* **Recommendation Algorithms:** Netflix and Spotify use them to figure out what movies or songs you might like based on your history.
+* **Healthcare:** Analyzing X-rays and MRIs to spot early signs of diseases like cancer.
+
+### Summary
+Think of a neural network as a giant, highly sophisticated pattern-matching machine. It takes raw data, passes it through layers of mathematical filters, adjusts itself based on its mistakes, and learns to recognize complex patterns that are far too difficult for traditional computer programming to handle.",3.35,539,SUCCESS
+Q06,Artificial Intelligence,What is a neural network?,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to talk about one of the most exciting and talked-about topics in computer science: **Neural Networks**. 
+
+If you’ve heard terms like ""Artificial Intelligence,"" ""Machine Learning,"" or ""ChatGPT,"" you are already bumping into neural networks. But what actually *is* one? 
+
+Let's break it down without getting bogged down in scary math.
+
+---
+
+### The Big Idea: Inspired by the Human Brain
+
+The term ""neural network"" sounds sci-fi, but the idea is actually borrowed from biology. 
+
+Think about how you learned to recognize a cat. When you were a toddler, adults pointed at cats and said, ""Cat."" Your biological brain used a vast network of biological neurons (brain cells) to process the pointy ears, the whiskers, and the tail. After seeing a few cats, your brain formed a rule: *That combination of features equals a cat.*
+
+An **Artificial Neural Network** (which we just call a ""neural network"") tries to mimic this exact process using computer code and math. Instead of biological brain cells, it uses **artificial neurons** (little chunks of math) organized in layers inside a computer.
+
+---
+
+### How It Works: A Simple Analogy
+
+Imagine you are trying to decide whether you want to go to a movie tonight. You have three friends whose opinions you care about, but you trust them to different degrees:
+1. **Friend A** loves action movies.
+2. **Friend B** loves comedies.
+3. **Friend C** hates leaving the house.
+
+To make your decision, you weigh their opinions. You might give Friend A's opinion a weight of `0.5`, Friend B a weight of `0.4`, and Friend C (the homebody) a weight of `-0.8` (meaning their opinion pushes you *against* going out). 
+
+You add all these opinions up, apply a little math, and boom—you make a decision (Yes or No). 
+
+A neural network works the exact same way, just on a massive scale. It takes in inputs (like the pixels of a photo), passes them through layers of ""friends"" (neurons) that weigh the information, and spits out an answer (e.g., ""This photo is 98% likely to be a picture of a cat"").
+
+---
+
+### The Three Layers of a Neural Network
+
+A standard neural network has three main parts, arranged in layers:
+
+1. **The Input Layer:** This is where the computer takes in the raw data. If we are trying to recognize handwritten numbers, the input layer is just the grid of pixels that makes up the image.
+2. **The Hidden Layers:** This is the ""magic"" part. Sandwiched in the middle, these layers do the heavy lifting. 
+   * The first hidden layer might notice simple things, like edges and lines.
+   * The next hidden layer combines those lines to recognize shapes (like circles or squares).
+   * Deeper hidden layers combine shapes to recognize complex features (like loops and curves that make up the number ""8"").
+3. **The Output Layer:** This gives you the final answer. In our example, the output layer yells out: ""It's an 8!""
+
+---
+
+### How Does It Learn? (Trial and Error)
+
+Here’s the coolest part: When a neural network starts out, it is completely clueless. If you show it a picture of a cat, it might guess ""submarine."" 
+
+So how does it get smart? **Feedback.**
+
+1. **Guess:** The network makes a wild guess.
+2. **Check:** We tell it, ""No, that's wrong, it's a cat.""
+3. **Adjust:** The network uses an algorithm called **backpropagation** (don't worry about the fancy name) to look backward through its layers and tweak the ""weights"" of its neurons. It basically says, ""Oops, I shouldn't have listened to Friend C so much.""
+4. **Repeat:** It does this *millions* of times with millions of pictures. 
+
+Over time, through trial and error, the network gets better and better until it rarely makes mistakes. That is what we call **Machine Learning**.
+
+---
+
+### Real-World Examples
+
+You use neural networks every single day without realizing it:
+* **Facial Recognition:** When your phone unlocks by looking at your face, a neural network is comparing your facial features to stored data.
+* **Spam Filters:** Neural networks read your emails and decide whether they belong in your inbox or the spam folder.
+* **Language Translation:** Apps like Google Translate use neural networks to understand the context of a sentence and translate it smoothly into another language.
+
+### Summary
+
+In short: A **neural network** is a computer system inspired by the human brain. It takes in data, passes it through layers of artificial neurons that weigh and process the information, and learns to make smart decisions through trial and error.
+
+Any questions? No? Great. Class dismissed!",4.79,768,SUCCESS
+Q06,Artificial Intelligence,What is a neural network?,FEW-SHOT PROMPTING,"Definition: A neural network is a computer system inspired by the human brain.
+Explanation: It consists of interconnected artificial neurons that process data in layers. This system learns from examples to recognize patterns and make decisions.
+Example: Facial recognition on smartphones.",0.98,41,SUCCESS
+Q07,General Knowledge,Explain the causes of climate change.,BASIC PROMPTING,"Climate change refers to long-term shifts in temperatures and weather patterns. While climate change has occurred naturally throughout Earth’s history—driven by volcanic eruptions, changes in the sun's intensity, and orbital shifts—the current rapid rate of climate change is overwhelmingly driven by human activity. 
+
+Here is an explanation of the primary causes of modern climate change, broken down into human (anthropogenic) and natural factors.
+
+---
+
+### I. Human Activities (The Primary Drivers)
+
+Since the Industrial Revolution (around the mid-1700s), human activities have released massive amounts of greenhouse gases (GHGs) into the atmosphere. These gases trap heat from the sun, causing the planet to warm—a process known as the **enhanced greenhouse effect**.
+
+#### 1. Burning Fossil Fuels
+The combustion of coal, oil, and natural gas for electricity, heat, and transportation is the single largest source of global greenhouse gas emissions.
+* **Carbon Dioxide ($CO_2$):** When carbon-based fuels are burned, they combine with oxygen in the air to form $CO_2$. 
+* **Sectors involved:** Power generation (coal and gas-fired power plants), transportation (cars, trucks, ships, and planes), and heavy industry (manufacturing steel, cement, and chemicals).
+
+#### 2. Deforestation and Land-Use Change
+Forests act as ""carbon sinks,"" meaning they absorb and store large amounts of $CO_2$ from the atmosphere. 
+* When forests are cleared or burned (for agriculture, logging, or urban expansion), two things happen: 
+  1. The ability to absorb $CO_2$ is permanently lost.
+  2. The carbon stored in the trees is released back into the atmosphere as $CO_2$.
+* Deforestation accounts for roughly 10–15% of global carbon emissions.
+
+#### 3. Agriculture and Livestock
+Modern agricultural practices release significant amounts of potent greenhouse gases:
+* **Methane ($CH_4$):** Livestock, particularly ruminants like cows and sheep, produce large amounts of methane during digestion (enteric fermentation). Manure management also releases methane.
+* **Nitrous Oxide ($N_2O$):** The overuse of synthetic nitrogen-based fertilizers releases nitrous oxide, a greenhouse gas roughly 300 times more potent than $CO_2$ at trapping heat over a 100-year period.
+
+#### 4. Industrial Processes and Waste
+* Certain industrial processes, such as the production of cement, release $CO_2$ as a chemical byproduct.
+* Landfills and wastewater treatment facilities release methane as organic waste breaks down in the absence of oxygen.
+
+---
+
+### II. The Greenhouse Effect Explained
+
+To understand *why* these gases cause climate change, it helps to understand the greenhouse effect:
+1. **Incoming Energy:** Sunlight passes through the atmosphere and warms the Earth's surface.
+2. **Outgoing Energy:** The Earth reflects this energy back toward space as infrared radiation (heat).
+3. **Trapping Heat:** Greenhouse gases ($CO_2$, methane, water vapor, and nitrous oxide) absorb this infrared radiation and radiate it back in all directions—including downward. 
+4. **The Result:** This warms the lower atmosphere and the Earth's surface. Without the natural greenhouse effect, Earth would be too cold to sustain life (about -18°C instead of the current average of 15°C). However, *excess* greenhouse gases trap *too much* heat, causing global temperatures to rise.
+
+---
+
+### III. Natural Causes (Contributing Factors)
+
+While natural factors do not explain the rapid warming trend observed over the last century, they do influence the climate system:
+
+* **Volcanic Eruptions:** Major eruptions inject large amounts of sulfur dioxide ($SO_2$) high into the stratosphere, where it forms aerosol particles that reflect sunlight away from the Earth, causing temporary global cooling.
+* **Solar Variations:** Changes in the amount of energy emitted by the sun can impact Earth's climate. However, satellite data since the 1970s shows no net increase in solar energy output, ruling out the sun as the cause of recent warming.
+* **Ocean-Atmosphere Oscillations:** Natural climate cycles, such as El Niño and La Niña, cause short-term fluctuations in global temperatures from year to year, but they do not cause long-term trends.
+
+---
+
+### Summary
+
+The scientific consensus is clear: **Human activities, primarily the burning of fossil fuels and destruction of forests, are the dominant cause of climate change.** By releasing unprecedented volumes of greenhouse gases into the atmosphere, humanity has intensified the natural greenhouse effect, leading to rapid global warming and associated shifts in global weather patterns.",3.7,671,SUCCESS
+Q07,General Knowledge,Explain the causes of climate change.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are stepping slightly outside our usual computer science curriculum to tackle one of the most important real-world topics of our time: **the causes of climate change**. 
+
+As computer scientists, we love systems, inputs, outputs, and feedback loops. And guess what? The Earth's climate is essentially a massive, planetary-scale computer system. To understand climate change, we just need to look at how this system processes energy.
+
+So, let's break it down into beginner-friendly terms.
+
+---
+
+### 1. The Baseline: The Greenhouse Effect (The Earth's Blanket)
+Before we can talk about *change*, we need to understand how the Earth normally keeps warm. 
+
+Imagine you are sleeping under a blanket. The blanket doesn't *create* heat—your body does. But the blanket traps your body heat, keeping you cozy instead of freezing.
+
+The Earth has a natural ""blanket"" made of gases in our atmosphere (like carbon dioxide, water vapor, and methane). 
+* **Step 1:** Sunlight passes through the atmosphere and warms the Earth's surface.
+* **Step 2:** The Earth absorbs that energy and radiates it back up toward space as heat.
+* **Step 3:** Our atmospheric ""blanket"" traps some of that heat, keeping the planet at a comfortable average of 15°C (59°F). 
+
+Without this natural greenhouse effect, Earth would be a frozen, lifeless ice ball. So, in moderation, it’s a good thing!
+
+### 2. The Bug in the System: Human Activity
+The problem isn't the greenhouse effect itself; the problem is that **we are making the blanket way too thick.** 
+
+Since the Industrial Revolution (around 250 years ago), humans have found incredible ways to power our civilization, but they rely heavily on burning **fossil fuels**—coal, oil, and natural gas. 
+
+Think of fossil fuels as ancient sunshine. Millions of years ago, plants and prehistoric creatures absorbed energy from the sun, died, and got buried deep underground, trapping that carbon. When we dig them up and burn them in our cars, power plants, and factories, we are releasing millions of years of stored carbon dioxide ($CO_2$) into the atmosphere in a matter of decades.
+
+#### Real-World Example:
+Imagine running a computer in a small, closed room with no air conditioning. As the computer works harder, it generates heat. If you keep adding more and more computers to the room, the temperature will skyrocket because the heat has nowhere to go. 
+
+That is essentially what we are doing to the atmosphere. We are overloading it with heat-trapping gases.
+
+### 3. The Main Culprits (The ""Input"" Variables)
+While $CO_2$ gets the most press, there are a few primary drivers (or variables) causing climate change:
+
+* **Carbon Dioxide ($CO_2$):** Released mostly by burning fossil fuels (driving cars, flying planes, generating electricity from coal/gas) and cutting down forests.
+* **Methane ($CH_4$):** A much more potent greenhouse gas than $CO_2$ in the short term. It is released by agriculture (especially livestock like cows), landfills, and the extraction of natural gas.
+* **Deforestation:** Trees are nature's ""carbon scrubbers."" They inhale $CO_2$ and exhale oxygen. When we cut down vast forests (like the Amazon) for agriculture or cities, not only do we lose that scrubbing power, but all the carbon stored in those trees is released back into the air.
+
+### Summary
+To put it in computer science terms:
+* **Normal State:** Input of solar energy roughly equals the output of heat into space. System stable.
+* **Current State:** Humans have introduced a massive bug—burning fossil fuels and clearing forests—which has overloaded the atmospheric ""code"" with greenhouse gases. 
+* **Result:** The system is trapping more heat than it's releasing, leading to a rising global temperature (climate change).
+
+Any questions before we move on to how we use computer models to predict future climate trends?",4.07,620,SUCCESS
+Q07,General Knowledge,Explain the causes of climate change.,FEW-SHOT PROMPTING,"Definition: Climate change is the long-term shift in global weather patterns and temperatures.
+
+Explanation: This happens mainly because human activities release greenhouse gases, like carbon dioxide and methane, into the atmosphere. These gases trap heat from the sun like a blanket, causing the Earth's average temperature to rise over time.
+
+Example: Burning fossil fuels like coal and oil for electricity and transportation.",1.55,62,SUCCESS
+Q08,General Knowledge,What is inflation and how does it affect people?,BASIC PROMPTING,"At its core, **inflation** is the general increase in prices of goods and services across an economy over time. 
+
+When inflation happens, the purchasing power of your money declines. This means a single unit of currency buys fewer goods and services than it did previously. For example, if a loaf of bread costs \$2.00 today and the annual inflation rate is 5%, that same loaf of bread will cost \$2.10 next year.
+
+Here is a breakdown of how inflation happens, how it is measured, and how it affects different people.
+
+---
+
+### Why Does Inflation Happen?
+Economists generally attribute inflation to a few main causes:
+1. **Demand-Pull Inflation (""Too much money chasing too few goods""):** When consumer demand for goods and services outpaces the economy's capacity to produce them, businesses raise prices. This often happens during periods of economic growth when people have more money to spend.
+2. **Cost-Push Inflation (""Supply shocks""):** When the cost of producing goods increases—such as a rise in the price of oil, raw materials, or labor—businesses pass those higher costs on to consumers in the form of higher prices.
+3. **Built-In Inflation:** When prices rise, workers often demand higher wages to maintain their standard of living. As businesses pay higher wages, they raise their prices further to cover those labor costs, creating a continuous cycle.
+4. **Expansion of the Money Supply:** If a central bank prints too much money or keeps interest rates very low for too long, there is more currency in circulation, which dilutes the value of each individual unit of money.
+
+---
+
+### How is Inflation Measured?
+Governments track inflation using price indexes. The most common is the **Consumer Price Index (CPI)**, which measures the average change over time in the prices paid by urban consumers for a market basket of consumer goods and services (like food, housing, clothing, transportation, and medical care).
+
+---
+
+### How Does Inflation Affect People?
+
+Inflation does not affect everyone in the same way. The impact depends largely on a person's financial situation, income source, and debt.
+
+#### 1. Erosion of Purchasing Power
+For the average consumer, the most noticeable effect of inflation is that **things become more expensive**. If your salary stays the same while inflation is at 4%, you can afford roughly 4% fewer goods and services than you could the year before. Essentially, your standard of living goes down unless your income increases at the same rate as inflation.
+
+#### 2. Impact on Savers and Cash
+Inflation is generally bad for people who keep their money in cash or low-yielding savings accounts. If your bank account pays 1% interest, but inflation is 4%, the real value of your savings is shrinking by 3% each year. Over time, inflation acts as a hidden tax on cash.
+
+#### 3. Impact on Borrowers and Debtors
+Paradoxically, **moderate inflation can benefit people with fixed-rate debt** (such as a fixed-rate mortgage or a car loan). Because you pay back the loan with future dollars that are worth less than the dollars you borrowed, the ""real"" value of your debt decreases over time. However, new borrowing becomes more expensive because central banks usually raise interest rates to fight inflation.
+
+#### 4. Impact on Workers and Wage Earners
+* **The Good:** If you work in an industry with high labor demand, your employer might raise your wages to keep up with inflation, or you may be able to switch jobs for higher pay.
+* **The Bad:** Many workers have ""sticky wages,"" meaning their paychecks do not rise automatically with inflation. If wages lag behind price increases, workers struggle to afford basics like groceries, rent, and utilities.
+
+#### 5. Impact on Investors
+Investors often use the stock market, real estate, and commodities (like gold or oil) as a hedge against inflation. Companies that can easily raise their prices without losing customers tend to do well during inflationary periods, and tangible assets like real estate often increase in value alongside general price levels.
+
+#### 6. Disproportionate Harm to Low-Income Households
+Inflation is often described as a regressive tax because it hurts low-income and fixed-income individuals (such as retirees living on social security) the most. Wealthier people spend a smaller percentage of their income on essentials like food and energy, whereas lower-income households spend nearly all of their income on these necessities, leaving them with little cushion when prices spike.",3.84,726,SUCCESS
+Q08,General Knowledge,What is inflation and how does it affect people?,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to talk about a concept that everyone experiences in daily life, even though it sounds like an economics term: **Inflation**. 
+
+Since my background is in computer science, I like to think about how systems work. Think of inflation as a slow, steady ""bug"" in the financial system. 
+
+Here is everything you need to know, broken down simply.
+
+---
+
+### 1. What is Inflation? (The Simple Definition)
+
+Simply put, **inflation is the general increase in prices over time.** 
+
+Imagine you go to your favorite coffee shop today, and a cup of coffee costs **$2.00**. Because of inflation, that exact same cup of coffee might cost **$2.20** next year. 
+
+Did the coffee magically get better? No. Did the cup get bigger? No. What happened is that **your money buys less than it used to.** 
+
+In computer science terms, think of it as a decrease in the ""purchasing power"" of your currency. Just like a computer's processor might slow down over time as software gets heavier, your money's value ""slows down"" (shrinks) over time as prices rise.
+
+### 2. Why Does Inflation Happen?
+
+There are a few reasons, but the two main ones are:
+
+*   **Demand-Pull Inflation (Too much demand):** Imagine a new video console comes out, and only 100 people want it. The price is normal. But suddenly, 1,000 people want it. The store realizes, *""Hey, we can charge more because everyone wants this!""* Prices go up. When this happens across the whole economy, it’s inflation.
+*   **Cost-Push Inflation (Higher costs to make things):** Imagine a bakery. The price of flour goes up, and the wages for the bakers go up. To stay in business, the bakery has to charge more for their bread. 
+
+### 3. How Does Inflation Affect People?
+
+Inflation doesn't affect everyone in the same way. Let’s look at two groups of people:
+
+#### Scenario A: The Person on a Fixed Income (The Negative Effect)
+Imagine your grandparents are retired, and they receive a fixed pension of $2,000 every month. That amount never changes. 
+*   **Year 1:** With $2,000, they can buy their groceries, pay their rent, and fill their car with gas.
+*   **Year 5:** Due to 3% annual inflation, groceries, rent, and gas are now much more expensive. But your grandparents' income is still $2,000. Suddenly, they have to choose between buying food or paying for medicine. 
+*   **The takeaway:** Inflation hurts people whose income doesn't go up. It silently steals their purchasing power.
+
+#### Scenario B: The Borrower vs. The Lender
+Here is a slightly counter-intuitive computer science puzzle for you: **Inflation can actually help people who borrow money.**
+*   Imagine you take a student loan of **$1,000** today to buy a laptop for your computer science classes. 
+*   Over the next 5 years, inflation happens, and the general price of everything goes up (meaning your money is worth a little less, and wages generally go up to match).
+*   Paying back that same $1,000 in 5 years is actually *easier* because a thousand dollars doesn't buy as much as it used to—it feels ""cheaper"" to pay back. 
+*   *(Note: This is assuming your salary increases along with inflation!)*
+
+### Summary for your Notes
+
+1.  **Inflation** is the rise in prices over time, which lowers the value (purchasing power) of your money.
+2.  A little bit of inflation is normal in a growing economy, but high inflation makes everyday goods too expensive.
+3.  It hurts people who live on a fixed income (like retirees) because their money doesn't stretch as far, while it can sometimes make debts easier to pay off for borrowers.
+
+Are there any questions before we move on to how interest rates help control this ""bug""?",4.3,625,SUCCESS
+Q08,General Knowledge,What is inflation and how does it affect people?,FEW-SHOT PROMPTING,"Definition: Inflation is the general increase in prices of goods and services over time.
+Explanation: When inflation happens, the purchasing power of your money decreases, meaning each dollar buys fewer items than before. This forces people to spend more money on everyday necessities like food and housing, which can make saving money harder.
+Example: A loaf of bread that used to cost $2 now costs $2.50 due to inflation.",0.9,69,SUCCESS
+Q09,General Knowledge,Explain the importance of renewable energy.,BASIC PROMPTING,"Renewable energy—power derived from infinite, naturally replenishing resources like sunlight, wind, water, and geothermal heat—is no longer just an environmental ideal; it is a global necessity. 
+
+As the world faces the escalating challenges of climate change, economic instability, and rising energy demands, the transition away from fossil fuels (coal, oil, and natural gas) has become one of the most critical missions of our time.
+
+Here is a detailed breakdown of the importance of renewable energy, categorized by its environmental, economic, social, and geopolitical benefits.
+
+---
+
+### 1. Environmental Protection and Climate Action
+* **Combating Climate Change:** Fossil fuels are the primary driver of global greenhouse gas emissions. Renewable energy sources emit little to no greenhouse gases during operation. Transitioning to renewables is the single most effective way to limit global warming to 1.5°C, as outlined in the Paris Agreement.
+* **Improving Air and Water Quality:** Burning fossil fuels releases toxic pollutants such as sulfur dioxide, nitrogen oxides, and particulate matter, which cause respiratory diseases, cardiovascular issues, and acid rain. Renewable energy drastically reduces these pollutants, leading to healthier ecosystems and cleaner air for humans and wildlife.
+* **Conserving Water:** Traditional thermal power plants and nuclear facilities require massive amounts of water for cooling. Wind and solar photovoltaic (PV) systems require virtually no water to generate electricity, preserving vital water resources, especially in drought-prone areas.
+
+### 2. Economic Growth and Job Creation
+* **Job Intensity:** The renewable energy sector is significantly more labor-intensive than the fossil fuel industry. Manufacturing solar panels, installing wind turbines, upgrading the electrical grid, and engineering geothermal plants create millions of sustainable, local jobs worldwide.
+* **Declining Costs:** Over the past decade, the cost of renewable technologies—particularly solar and wind—has plummeted, making them cheaper than fossil fuels in many parts of the world. This provides cheaper electricity for consumers and businesses.
+* **Energy Independence and Security:** Fossil fuels are subject to volatile global markets, geopolitical conflicts, and supply chain disruptions (as seen with oil and gas crises). Renewable energy relies on domestic resources—sunshine and wind are free and available everywhere—shielding nations from price shocks and import dependency.
+
+### 3. Public Health and Social Equity
+* **Saving Lives:** According to the World Health Organization (WHO), air pollution kills millions of people prematurely each year. Shifting to clean energy drastically reduces healthcare costs and saves countless lives.
+* **Energy Access for Remote Areas:** In developing nations or isolated rural regions, extending traditional power grids is often economically unfeasible. Decentralized renewable systems—such as standalone solar panels and microgrids—can bring reliable electricity to off-grid communities for the first time, empowering education, healthcare, and local economies.
+
+### 4. Long-Term Reliability and Sustainability
+* **Inexhaustible Supply:** Unlike finite fossil fuel reserves, which become harder and more expensive to extract over time, the sun, wind, and Earth's heat will never run out. 
+* **Technological Innovation:** The push for renewable energy drives rapid advancements in battery storage, smart grids, electric vehicles, and green hydrogen. These technologies create a modern, resilient, and highly efficient energy infrastructure for the future.
+
+---
+
+### The Challenges Ahead
+While the importance of renewable energy is clear, the transition is not without hurdles. Key challenges include:
+* **Intermittency:** The sun doesn’t always shine, and the wind doesn’t always blow. Overcoming this requires massive investments in energy storage (batteries) and smart grid management.
+* **Infrastructure Upgrades:** Current electrical grids were built for centralized fossil-fuel power plants and need modernization to handle decentralized renewable sources.
+* **Initial Capital Costs:** While renewables are cheaper over their lifespan, building the new infrastructure requires significant upfront investment.
+
+### Conclusion
+Renewable energy is the foundation of a sustainable future. It offers a triple-win solution: it protects the planet by slashing emissions, boosts the global economy through innovation and job creation, and secures human health and well-being. Moving away from fossil fuels is no longer a question of *if*, but *how fast* we can make the transition.",4.16,649,SUCCESS
+Q09,General Knowledge,Explain the importance of renewable energy.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are stepping away from code and algorithms for a moment to talk about something just as vital to our future: **Renewable Energy**. 
+
+Now, you might be wondering, *""Professor, I'm here to learn about computer science. Why are we talking about energy?""* 
+
+The answer is simple: **Computers need power.** Massive data centers run 24/7 to power the internet, train Artificial Intelligence, and store our photos in the cloud. As computer scientists, the decisions we make about technology are directly tied to how we power it. 
+
+So, let’s break down what renewable energy is and why it is so important, using terms we can all understand.
+
+---
+
+### 1. What is ""Renewable"" Energy?
+
+To understand renewable energy, let's compare it to how we currently get most of our power: **Fossil Fuels** (coal, oil, and natural gas). 
+
+Imagine you have a piggy bank with a **fixed amount of allowance** inside. Once you spend it all, it's gone forever. That is a **non-renewable resource**. Fossil fuels took millions of years to form underground. Once we burn them up, they are gone.
+
+Now, imagine a magical piggy bank that **refills itself every single day** no matter how much you take out. That is **renewable energy**. It comes from natural sources that constantly replenish themselves, such as:
+*   **Solar energy:** Power from the sun.
+*   **Wind energy:** Power from the wind turning giant turbines.
+*   **Hydroelectric energy:** Power from flowing water in rivers.
+
+---
+
+### 2. Why is Renewable Energy Important?
+
+There are three main reasons why renewable energy is crucial for our planet and our future. Let's look at them through the lens of a computer scientist: efficiency, system stability, and scaling.
+
+#### Reason A: It Never Runs Out (Endless Supply)
+Fossil fuels have an expiration date. Eventually, we will run out of coal and oil. Renewable energy, on the other hand, is infinite. As long as the sun shines and the wind blows, we have power. 
+*   **Analogy:** It’s like having an unlimited Wi-Fi data plan versus a capped plan where you get charged extra if you stream too many videos.
+
+#### Reason B: It Protects Our Environment (Clean Code for the Planet)
+When we burn fossil fuels, they release greenhouse gases (like carbon dioxide) into the air. This traps heat in the atmosphere, causing global climate change—much like a computer that overheats because its cooling fans stopped working. 
+
+Renewable energy produces little to no greenhouse gases. It is ""clean"" energy. 
+*   **Example:** Driving an electric car charged by a solar panel creates zero tailpipe emissions. It keeps our air clean and our global ""ecosystem"" from crashing.
+
+#### Reason C: It Creates Long-Term Stability and Security
+Fossil fuels are mined or drilled in specific places around the world, which can lead to price spikes, supply chain issues, and political conflicts. 
+
+Renewable energy, however, is available everywhere. Every country has access to the sun, wind, or water. 
+*   **Analogy:** Relying on fossil fuels is like depending on a single server hosted in one faraway country to run your entire app. If that server goes down, you're in trouble. Renewable energy is like having a decentralized cloud network—it’s local, resilient, and secure.
+
+---
+
+### Summary and Takeaway
+
+In computer science, we always look for systems that are **scalable, efficient, and sustainable**—systems that can run indefinitely without breaking down. 
+
+Renewable energy applies these exact same principles to planet Earth. By shifting from finite, polluting fossil fuels to infinite, clean energy sources, we ensure that our planet remains a healthy, habitable place to live, code, and build the future.
+
+Any questions? No? Great. Class dismissed! Don't forget to read chapter 3 for next week.",3.67,616,SUCCESS
+Q09,General Knowledge,Explain the importance of renewable energy.,FEW-SHOT PROMPTING,"Definition: Renewable energy comes from natural sources that constantly replenish themselves.
+Explanation: Unlike fossil fuels such as coal and oil, these clean energy sources do not run out over time. They also produce little to no greenhouse gases, helping to protect the environment and reduce climate change.
+Example: Solar power panels installed on house roofs to generate electricity.",1.67,58,SUCCESS
+Q10,Science,How does photosynthesis work?,BASIC PROMPTING,"At its core, **photosynthesis** is the process by which plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into oxygen and energy in the form of sugar (glucose). 
+
+You can think of it as nature's way of running a solar-powered kitchen. 
+
+Here is a step-by-step breakdown of how it works:
+
+---
+
+### The Ingredients (What goes in)
+To make their food, plants need three main things:
+1. **Sunlight:** Absorbed from the sun.
+2. **Water ($H_2O$):** Absorbed from the soil through the plant's roots.
+3. **Carbon Dioxide ($CO_2$):** Absorbed from the air through tiny pores in the leaves called **stomata** (essentially the plant's breathing holes).
+
+---
+
+### The Secret Weapon: Chlorophyll
+Inside the plant’s leaves are cells, and inside those cells are tiny structures called **chloroplasts**. Chloroplasts contain a green pigment called **chlorophyll**, which is what gives plants their green color. Chlorophyll is crucial because it is responsible for capturing the energy from sunlight.
+
+---
+
+### The Two-Step Process
+Photosynthesis doesn't happen all at once; it takes place in two main stages inside the chloroplasts:
+
+#### Stage 1: The Light-Dependent Reactions (The ""Photo"" part)
+* **Where it happens:** Inside the chloroplasts' membranes.
+* **What happens:** 
+    * Chlorophyll absorbs sunlight.
+    * This solar energy is used to split water molecules ($H_2O$) that the plant drank from its roots into hydrogen and oxygen.
+    * The plant releases the **oxygen ($O_2$)** into the air as a waste product (which is lucky for us, because we need it to breathe!).
+    * The energy from the sunlight is temporarily stored in energy-carrying molecules (ATP and NADPH).
+
+#### Stage 2: The Calvin Cycle / Light-Independent Reactions (The ""Synthesis"" part)
+* **Where it happens:** The fluid-filled space inside the chloroplasts called the stroma.
+* **What happens:** 
+    * This stage doesn't need light (it can happen day or night).
+    * The plant takes the carbon dioxide ($CO_2$) it gathered from the air.
+    * Using the energy stored in the ATP and NADPH from Stage 1, the plant chemically ""fixes"" or stitches the carbon, hydrogen, and oxygen together to create **glucose ($C_6H_{12}O_6$)**, a simple sugar.
+
+---
+
+### The Finished Product (What comes out)
+1. **Glucose (Sugar):** The plant uses this as food to grow, repair itself, flower, and produce seeds. Excess sugar is often stored as starch.
+2. **Oxygen:** Released into the atmosphere as a byproduct.
+
+---
+
+### The Chemical Equation
+If you like chemistry, the entire process can be summarized in this balanced equation:
+
+$$6CO_2 + 6H_2O + \text{Sunlight} \rightarrow C_6H_{12}O_6 + 6O_2$$
+
+*(Six molecules of carbon dioxide plus six molecules of water, plus sunlight, yield one molecule of glucose and six molecules of oxygen.)*
+
+### Why does it matter?
+Without photosynthesis, life on Earth as we know it would not exist. It is the foundation of nearly all food webs—plants eat the sun, herbivores eat the plants, and carnivores eat the herbivores. Furthermore, it continuously replenishes the oxygen in our atmosphere.",2.96,485,SUCCESS
+Q10,Science,How does photosynthesis work?,ROLE-BASED PROMPTING,"Welcome to class! Grab a seat. 
+
+Now, you might be wondering why a Computer Science professor is talking about biology. Well, computer science is all about **systems, input-output processing, and energy conversion**. And honestly? Nature has built the ultimate, self-sustaining green machine. 
+
+Today, let's look at photosynthesis not just as a biology topic, but as the original, most advanced **solar-powered data and energy processing system** on Earth.
+
+***
+
+### 1. The Big Picture: What is the System?
+
+Imagine you have a solar-powered smartphone. 
+* **The Input:** Sunlight, air, and water.
+* **The Process:** The phone’s internal mechanisms capture the sunlight and convert it into usable electrical energy.
+* **The Output:** A charged battery (energy) and a little bit of heat.
+
+Plants are basically living solar-powered smartphones, but instead of charging a battery, they make their own food. **Photosynthesis** (which literally means ""making things with light"") is the algorithm plants use to turn sunlight into sugar.
+
+---
+
+### 2. The Components (The Hardware)
+
+To understand how the program runs, we need to look at the hardware inside a plant leaf:
+
+* **Chloroplasts:** Think of these as the tiny solar panels inside the plant's cells. 
+* **Chlorophyll:** This is the special chemical *inside* the solar panels that makes leaves look green. Its specific job is to absorb sunlight.
+
+---
+
+### 3. The Algorithm (How it Works Step-by-Step)
+
+Photosynthesis runs in two main phases, much like a computer program running a loop. 
+
+#### Phase 1: Collecting the Raw Data (The ""Light-Dependent"" Reactions)
+* **The Inputs:** Sunlight and Water ($H_2O$), which the roots suck up from the ground.
+* **The Process:** The green solar panels (chloroplasts) catch the sunlight. They use that solar energy to split the water molecules apart, like breaking down a compound in code. 
+* **The Byproduct:** When water is split, it releases oxygen ($O_2$) into the air. **Fun fact:** Plants treat oxygen like ""garbage data"" and throw it out. But for us humans, that garbage is essential for breathing!
+
+#### Phase 2: Writing the Code (The ""Light-Independent"" Reactions / Calvin Cycle)
+* **The Inputs:** Energy from Phase 1, plus Carbon Dioxide ($CO_2$) that the plant absorbs from the air.
+* **The Process:** The plant takes the $CO_2$ and uses the stored solar energy to stitch the carbon atoms together into a new shape. 
+* **The Output:** **Glucose** (sugar). This is the plant's food. It uses this sugar to grow leaves, roots, flowers, and fruit.
+
+---
+
+### 4. Let's Look at the Source Code (The Chemical Equation)
+
+If we were to write this out as a simple function in programming, it looks like this:
+
+$$\text{Sunlight} + 6\text{CO}_2\text{ (Carbon Dioxide)} + 6\text{H}_2\text{O} \text{ (Water)} \longrightarrow \text{C}_6\text{H}_{12}\text{O}_6 \text{ (Glucose)} + 6\text{O}_2 \text{ (Oxygen)}$$
+
+In plain English: 
+* **Take:** Light + Carbon Dioxide + Water
+* **Compute:** Combine them inside the chloroplasts.
+* **Return:** Sugar (for the plant) and Oxygen (for the world).
+
+---
+
+### Summary for your notes:
+Photosynthesis is nature's way of capturing renewable energy. It takes light, air, and water, runs them through a green biological processor, and outputs food for the plant and fresh air for us. 
+
+Any questions? No? Excellent. Class dismissed!",3.47,523,SUCCESS
+Q10,Science,How does photosynthesis work?,FEW-SHOT PROMPTING,"Definition: Photosynthesis is the process used by plants to turn sunlight into food.
+
+Explanation: Plants take in sunlight, water, and carbon dioxide from their surroundings. Using a green pigment called chlorophyll inside their leaves, they convert these ingredients into glucose for energy and release oxygen into the air.
+
+Example: A green plant in your garden making its own food from the sun.",1.1,62,SUCCESS
+Q11,Science,Explain the process of the human digestive system.,BASIC PROMPTING,"The human digestive system is a brilliantly designed, continuous tube—called the **gastrointestinal (GI) tract**—stretching about 30 feet from the mouth to the anus, supplemented by a few accessory organs. 
+
+Its main job is to break down the complex foods we eat into simple nutrients (proteins, fats, carbohydrates, vitamins, and minerals) that our cells can absorb for energy, growth, and repair. 
+
+Here is the step-by-step journey of food through the digestive system:
+
+---
+
+### 1. Ingestion and the Mouth (The Setup)
+Digestion begins the moment you see, smell, or even think about food, which triggers your salivary glands to produce saliva.
+* **Mechanical Digestion:** Your teeth chew and grind food into smaller, manageable pieces (a process called mastication).
+* **Chemical Digestion:** Saliva contains an enzyme called **amylase**, which immediately begins breaking down starches into sugars. Saliva also moistens the food, turning it into a soft, slippery ball called a **bolus**.
+* **Swallowing:** Your tongue pushes the bolus to the back of your throat (pharynx). A small flap of tissue called the **epiglottis** automatically folds over your windpipe to prevent choking, directing the food into the esophagus.
+
+### 2. The Esophagus (The Delivery Tube)
+The esophagus is a muscular tube about 10 inches long connecting the throat to the stomach.
+* Food doesn't just fall down; it is pushed down by a series of wave-like, involuntary muscle contractions called **peristalsis**. 
+* At the bottom of the esophagus, a ring-like muscle called the **lower esophageal sphincter** (or cardiac sphincter) relaxes to let food into the stomach, then tightly closes to prevent stomach acid from splashing back up (which causes heartburn).
+
+### 3. The Stomach (The Blender and Acid Bath)
+The stomach is a muscular, J-shaped sac that acts as a storage tank and high-powered blender.
+* **Mechanical Digestion:** The stomach’s thick muscular walls churn and mix the food, breaking it down into a semi-liquid paste called **chyme**.
+* **Chemical Digestion:** Specialized cells in the stomach lining secrete **gastric juice**, which contains hydrochloric acid (HCl) and the enzyme **pepsin**. 
+    * The acid creates a very low pH, which kills harmful bacteria and creates the ideal environment for pepsin to break down proteins.
+* The stomach absorbs very few substances—mainly water, certain salts, and alcohol—before releasing chyme in small spurts through the **pyloric sphincter** into the small intestine.
+
+### 4. The Small Intestine (The Absorption Powerhouse)
+Despite its name, the small intestine is the longest part of the GI tract—about 20 feet long and roughly an inch wide. It is coiled tightly in the abdominal cavity and is divided into three sections: the duodenum, jejunum, and ileum. **This is where 90% of digestion and nutrient absorption takes place.**
+
+As chyme enters the first part (the duodenum), it is met by powerful digestive juices from three sources:
+1. **The Liver:** Produces **bile**, a greenish-liquid that is stored in the gall bladder. Bile is released into the small intestine to emulsify (break down) large fat globules into tiny droplets, much like dish soap cuts through grease.
+2. **The Pancreas:** Secretes pancreatic juice containing powerful enzymes that break down carbohydrates (amylase), proteins (trypsin), and fats (lipase), as well as bicarbonate to neutralize stomach acid.
+3. **The Intestinal Wall:** Produces its own enzymes to finish the breakdown of sugars and proteins.
+
+**Absorption:**
+Once food is broken down into its basic building blocks (amino acids, simple sugars, fatty acids), it passes through the lining of the small intestine. 
+* The inner surface is covered in millions of tiny, finger-like projections called **villi**, which are further covered in microscopic **microvilli**. 
+* This massive surface area (roughly the size of a tennis court) allows nutrients to be rapidly absorbed into the bloodstream and lymphatic system, which carry them to the liver and the rest of the body.
+
+### 5. The Large Intestine / Colon (The Waste Processor)
+Whatever the body cannot digest—mostly water, undigested plant fiber (cellulose), and dead cells—moves into the large intestine (about 5 feet long).
+* **Water Absorption:** The primary job of the large intestine is to absorb remaining water and salts from the waste material, turning it from a liquid slurry into a solid mass (stool).
+* **Gut Microbiome:** Trillions of harmless bacteria live here. They ferment leftover fiber, producing important vitamins like Vitamin K and certain B vitamins, and helping to train the immune system.
+
+### 6. Rectum and Anus (Elimination)
+* The solid waste is stored in the **rectum** until the brain signals that it is time to eliminate it.
+* Muscular contractions push the waste out of the body through the **anus**, completing the digestive process.
+
+---
+
+### Summary of the Journey
+* **Mouth:** Chews food, starts carb digestion.
+* **Esophagus:** Transports food via peristalsis.
+* **Stomach:** Churns food, starts protein digestion with acid and enzymes.
+* **Small Intestine:** Finishes digestion with liver/pancreas help; absorbs nutrients through villi.
+* **Large Intestine:** Absorbs water; forms waste.
+* **Rectum/Anus:** Stores and eliminates waste. 
+
+Altogether, this entire process usually takes anywhere from **24 to 72 hours**, depending on the type of food eaten and individual metabolism.",4.68,838,SUCCESS
+Q11,Science,Explain the process of the human digestive system.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to talk about a topic that every single one of us experiences multiple times a day: **The Human Digestive System**. 
+
+Since we have some first-year students in the room, let’s skip the heavy medical jargon. Instead, think of your digestive system as a **high-tech recycling and energy factory**. 
+
+Imagine you buy a brand-new bicycle, but it comes in a giant cardboard box, all disassembled. You can’t ride the box, and you can’t ride the loose handlebars. You have to unpack it, break down the packaging, and assemble the pieces so you can actually use it. 
+
+Eating food is the exact same thing. A steak, an apple, or a slice of pizza is ""the box."" Your body cannot use a whole piece of pizza for energy. It needs to break it down into tiny, microscopic building blocks—like proteins, carbs, and fats—so your cells can use them as fuel. 
+
+So, how does this factory work? Let’s walk through the assembly line, step by step.
+
+---
+
+### Step 1: The Intake Chute (The Mouth)
+The process starts the second you take a bite. Your teeth act like industrial shredders, chopping the food into smaller pieces. 
+
+At the same time, your mouth produces **saliva** (spit). Saliva isn't just water; it contains special chemicals called **enzymes**. Think of enzymes as tiny microscopic scissors that start cutting the food apart chemically. Once your tongue rolls the chewed-up food into a soft ball (scientists call this a *bolus*), you swallow it, and it slides down a long tube called the **esophagus** straight into the stomach.
+
+### Step 2: The Vat of Acid (The Stomach)
+When the food arrives in the stomach, it enters a muscular bag that acts like a washing machine. The stomach walls churn the food back and forth. 
+
+At the same time, the stomach pumps out **gastric juices**, which are basically a mix of strong acids and more enzymes. This acid is so strong it could dissolve a metal coin, but don't worry—your stomach has a special protective lining so it doesn't digest itself! 
+
+By the time the food leaves the stomach, it doesn't look like pizza anymore. It looks and feels like a warm, thick, lumpy liquid (known as *chyme*). 
+
+### Step 3: The Chemical Extraction Lab (The Small Intestine)
+Next, the liquid enters the **small intestine**. Don't let the word ""small"" fool you—in an adult, this tube is about 20 feet (6 meters) long! It is folded up tightly inside your belly like a coiled garden hose.
+
+This is where the real magic happens. Two helpers—the **liver** and the **pancreas**—send special juices into the small intestine. These juices act like dish soap, breaking down fats and finishing the job of turning food into pure nutrients.
+
+As the liquid flows through the small intestine, the walls of the intestine (which are covered in millions of tiny, finger-like hairs called *villi*) absorb all the good stuff—vitamins, minerals, sugars—and pass them directly into your **bloodstream**. Your blood then acts like a delivery truck, dropping off these nutrients to your muscles, brain, and organs so you can run, think, and grow.
+
+### Step 4: The Waste Management Facility (The Large Intestine)
+After the small intestine takes out all the useful nutrients, what’s left over? Mostly water, fiber, and stuff your body can’t use. 
+
+This leftover sludge moves into the **large intestine** (also called the colon). The main job here is to suck out the remaining water so your body doesn't get dehydrated. 
+
+As the water is removed, the waste turns from a liquid into a solid. Finally, it reaches the end of the line (the rectum) and waits until you visit the restroom to exit your body. 
+
+---
+
+### Summary for your notes:
+1. **Mouth:** Mechanical chewing + chemical saliva.
+2. **Stomach:** Acid bath + churning (turning food into liquid).
+3. **Small Intestine:** Nutrient absorption into the blood (the longest part!).
+4. **Large Intestine:** Water removal and waste disposal.
+
+And that’s it! From a slice of pizza to cellular energy in four main steps. 
+
+Are there any questions before we wrap up today's lecture?",4.57,690,SUCCESS
+Q11,Science,Explain the process of the human digestive system.,FEW-SHOT PROMPTING,"Definition: The human digestive system is the process by which the body breaks down food into nutrients.
+
+Explanation: This process starts in the mouth with chewing and mixes food with saliva. The food then travels down the esophagus into the stomach, where acids break it down further before the small intestine absorbs the essential nutrients.
+
+Example: Eating an apple, where your body digests it to give you energy to play or study.",1.21,72,SUCCESS
+Q12,Science,What causes earthquakes?,BASIC PROMPTING,"Earthquakes are caused by the sudden release of energy in the Earth's crust, which creates seismic waves. To understand *why* this happens, we have to look at the structure of the Earth and the forces at work beneath our feet.
+
+Here is a breakdown of the main causes:
+
+### 1. Movement of Tectonic Plates (The Primary Cause)
+The Earth’s outermost layer (the lithosphere) is not a single, unbroken shell. Instead, it is broken into massive, puzzle-piece-like sections called **tectonic plates**. These plates float on a semi-fluid layer of mantle below them and are constantly moving—albeit very slowly (about as fast as fingernails grow, 1 to 10 centimeters per year).
+
+As these plates move, they interact in a few different ways:
+*   **Friction and ""Stick-Slip"":** The edges of the plates are rough. As they try to slide past, bump into, or pull away from each other, they get stuck. However, the rest of the plate keeps moving, which builds up immense **stress and pressure** at the stuck point (called a fault). 
+*   **The Snap:** When the pressure overcomes the friction holding the rocks together, the rocks suddenly break or slip. This releases centuries of stored energy in seconds, causing the ground to shake. This is the **elastic rebound theory**.
+
+### 2. Types of Fault Boundaries
+Earthquakes usually occur at the boundaries where these plates meet:
+*   **Transform Boundaries (Slide past each other):** Plates grind past one another horizontally. *Example: The San Andreas Fault in California.*
+*   **Divergent Boundaries (Pull apart):** Plates move away from each other, creating new crust as magma rises from below. *Example: The Mid-Atlantic Ridge.*
+*   **Convergent Boundaries (Collide):** One plate slides under another (subduction) or they crash head-on to form mountains. Subduction zones produce the world’s largest and most powerful earthquakes and tsunamis. *Example: The Ring of Fire around the Pacific Ocean, Japan, and the Pacific Northwest.*
+
+### 3. Volcanic Activity
+Some earthquakes are directly related to volcanic activity. As magma moves beneath the surface of the Earth, it can fracture rock or cause pressure changes within a volcano. These are called **volcanic-tectonic earthquakes** and usually serve as a warning sign that a volcano is about to erupt.
+
+### 4. Human-Induced (Anthropogenic) Earthquakes
+While most earthquakes are natural, humans can trigger them through certain industrial activities that alter the underground pressure and stress:
+*   **Fracking and Wastewater Disposal:** Injecting high-pressure wastewater deep into disposal wells.
+*   **Mining:** The massive removal of rock and the sudden collapse of underground mines.
+*   **Reservoir-Induced Seismicity:** The immense weight of water behind newly built mega-dams can increase pressure on faults below.
+
+---
+
+### Summary
+In short, earthquakes happen because **the Earth is dynamic and constantly shifting**. Stresses build up over time as tectonic plates grind against each other, and when the rock can no longer handle the stress, it snaps and releases energy in the form of seismic waves.",2.87,478,SUCCESS
+Q12,Science,What causes earthquakes?,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are stepping out of the traditional computer science lab for a moment to look at a question from Earth science that actually has a lot in common with how we think about computer systems: **What causes earthquakes?**
+
+Now, I know what you're thinking: *""Professor, aren't we supposed to be talking about algorithms, databases, and code?""* 
+
+True! But as a computer scientist, I see the world in terms of **systems, pressure, and breaking points**. And that is exactly what an earthquake is—a massive, planetary-scale system crash.
+
+So, let’s break it down into simple terms.
+
+---
+
+### 1. The Earth is a Jigsaw Puzzle
+Imagine the Earth's outer shell isn't one solid piece of rock. Instead, think of it like a hard-boiled egg whose shell has been cracked all over. 
+
+In geology, we call these giant puzzle pieces **tectonic plates**. These plates are constantly moving, floating on a layer of hotter, softer rock underneath. They move very slowly—about as fast as your fingernails grow. 
+
+### 2. The Sticky Edges (Friction)
+Even though these plates want to slide past each other, their edges are rough and jagged. Imagine trying to slide two pieces of coarse sandpaper past one another. They don't slide smoothly; they **catch** and **snag**. 
+
+So, what happens? The plates keep trying to move, but their edges are stuck. 
+
+### 3. The ""Buffer Overflow"" (Building Pressure)
+This is where the computer science comes in! 
+
+Even though the edges are stuck, the rest of the plate keeps pushing. Think of it like pulling back a giant rubber band. As you pull, you are storing up **energy** and **tension**. 
+
+In programming, if you keep stuffing data into a memory buffer without clearing it, eventually you get a *buffer overflow*. 
+
+In geology, as the plates keep pushing and getting stuck, stress builds up and up and up underground. The rocks are bending and storing this energy like a coiled spring.
+
+### 4. The Crash: The Earthquake!
+Eventually, the pressure becomes too great. The force of the moving plates finally overcomes the friction holding the rocks together. 
+
+*SNAP!* 
+
+The rocks break or slip suddenly along a crack called a **fault**. 
+
+All that stored-up energy is released instantly in the form of seismic waves—ripples of energy that travel through the Earth, just like ripples in a pond when you drop a stone. When those waves reach the surface, they shake the ground. 
+
+That sudden release of energy? That’s an earthquake.
+
+---
+
+### A Quick Analogy to Wrap Up
+
+Think of trying to push a heavy sofa across a carpeted floor. 
+1. You push, but friction keeps it in place. (Tectonic plates locked together).
+2. You push harder and harder, using your muscles. (Pressure and energy building up).
+3. Suddenly, the sofa breaks free and jerks forward. (The earthquake happens).
+
+And just like the sudden jolt of the sofa moving rattles the things on your coffee table, the sudden slip of tectonic plates rattles our cities.
+
+Any questions? No? Great. Next, we'll talk about how we write algorithms to detect these tremors before they happen. Class dismissed!",3.55,520,SUCCESS
+Q12,Science,What causes earthquakes?,FEW-SHOT PROMPTING,"Definition: Earthquakes are sudden shaking movements of the Earth's ground.
+
+Explanation: The Earth's outer layer is made up of large pieces called tectonic plates that are always moving very slowly. When these plates get stuck against each other and suddenly slip or break, they release a large amount of energy that travels to the surface as seismic waves.
+
+Example: The 1906 San Francisco earthquake, which occurred along the San Andreas Fault.",1.3,71,SUCCESS
+Q13,Everyday Technology,How does GPS determine a person's location?,BASIC PROMPTING,"At its core, GPS (Global Positioning System) determines your location through a process called **trilateration**. 
+
+Think of it like a massive game of cosmic hide-and-seek played with atomic clocks, geometry, and the speed of light. Here is a step-by-step breakdown of how it works:
+
+---
+
+### 1. The Satellites in the Sky
+There is a constellation of at least 24 (currently around 31) GPS satellites orbiting Earth at an altitude of about 12,550 miles. They are constantly moving and broadcasting signals containing:
+* Their exact position in space.
+* The exact time the signal was transmitted (measured by ultra-precise atomic clocks).
+
+### 2. Measuring Distance (Time = Distance)
+Your smartphone or GPS receiver has an antenna that picks up these satellite signals. Because radio waves travel at the **speed of light** (about 186,000 miles per second), your device can figure out how far away a satellite is by measuring how long the signal took to reach you. 
+
+* *Formula:* Distance = Speed of Light × Time of Travel.
+* If a signal takes 0.07 seconds to reach your phone, you know you are roughly 13,000 miles away from that satellite.
+
+### 3. Trilateration (Finding the Intersection)
+Knowing your distance from *one* satellite only tells you that you are sitting somewhere on the surface of a giant imaginary sphere centered around that satellite. 
+
+To narrow it down, your receiver needs more satellites:
+* **One satellite:** Puts you somewhere on a giant sphere.
+* **Two satellites:** Puts you on the circle where two spheres intersect.
+* **Three satellites:** Narrows your location down to just **two specific points** in 3D space (one of which is usually out in space or deep underground, so it's easily discarded). 
+* **Four satellites:** This is the magic number. The fourth satellite is used to pinpoint your **exact 3D location (latitude, longitude, and altitude)** and, crucially, to correct any tiny errors in your device’s internal clock.
+
+---
+
+### Why the 4th Satellite is Critical (The Clock Problem)
+Satellites have $100,000 atomic clocks that are hyper-accurate. Your phone, however, uses a cheap quartz crystal clock. 
+
+Because light travels so fast, even a tiny timing error of one-thousandth of a second would throw your location off by 180 miles! To fix this, the GPS receiver uses a fourth satellite to constantly synchronize and correct your device's clock error.
+
+---
+
+### Summary in Action
+When you open Google Maps on your phone:
+1. Your phone listens for signals from at least 4 (usually 8 to 12) GPS satellites.
+2. It calculates the exact distance to each one based on signal travel time.
+3. It uses geometry (trilateration) to pinpoint your exact coordinates on Earth.
+4. It plots those coordinates onto a digital map.
+
+*(Note: While GPS provides the raw coordinates, modern phones also use **Wi-Fi networks, cell towers, and Bluetooth** to speed up your location fix—a process called Assisted GPS or A-GPS.)*",2.91,481,SUCCESS
+Q13,Everyday Technology,How does GPS determine a person's location?,ROLE-BASED PROMPTING,"Welcome to class, everyone! Today, let’s talk about a technology we use almost every day: **GPS** (Global Positioning System). 
+
+Whether you're using Google Maps to find a new coffee shop or playing Pokémon GO, your phone always seems to know exactly where you are. But how does it actually work? It feels a bit like magic, but under the hood, it’s actually pure computer science and geometry.
+
+Let’s break it down step-by-step.
+
+---
+
+### 1. The Big Picture: Space Clocks
+First, you need to know that GPS isn't just about your phone. It’s a team effort between **your phone** and **satellites floating high up in space**. 
+
+Right now, as we sit here, there are over 30 GPS satellites orbiting the Earth. They are basically flying atomic clocks. Their only job is to constantly beam down two pieces of information:
+1. *""Hey, I am Satellite A.""*
+2. *""The exact time right now is 12:00:00.000.""*
+
+### 2. The Secret Sauce: Trilateration
+To figure out where you are on Earth, your phone uses a mathematical trick called **trilateration**. Don't let the big word scare you; let's use an analogy.
+
+Imagine you are blindfolded, standing somewhere in a huge, flat park, and you are trying to figure out where you are by calling your friends. 
+* Friend A yells, *""I am standing by the fountain, and you are **50 feet** away from me!""* You now know you could be anywhere in a big circle, 50 feet away from the fountain.
+* Friend B yells, *""I am by the giant oak tree, and you are **30 feet** away from me!""* Now, your possible locations shrink to just *two* spots where those two circles overlap.
+* Finally, Friend C yells, *""I am by the playground, and you are **40 feet** away from me!""* Boom. The third circle narrows your location down to **one single spot**. That is you!
+
+In GPS, the satellites are your friends, and the ""distance"" is measured using the speed of light.
+
+### 3. How your phone measures distance (The Speed of Light Trick)
+You might wonder: *How does my phone know how far away a satellite is if it's thousands of miles up in space?*
+
+It all comes down to a simple physics formula: **Distance = Speed $\times$ Time**.
+
+When the satellite beams its message down to your phone, it includes the exact time the message was sent. Your phone looks at the time the message *arrives*. It calculates the tiny fraction of a second it took for that radio wave to travel through space. 
+
+Since radio waves travel at the speed of light (which is super fast—about 186,000 miles per second), your phone can easily calculate: *""If the signal took 0.06 seconds to reach me, I must be about 11,000 miles away from that satellite.""*
+
+### 4. Putting It All Together
+So, to get a location:
+1. Your phone listens to the signals coming from the satellites above.
+2. It calculates its distance from at least **four** different satellites (three to pinpoint your latitude, longitude, and altitude, and a fourth one to fix tiny errors in your phone's clock).
+3. It does some quick math, matches those distances to a map of the Earth, and puts a little blue dot right on *you*.
+
+---
+
+### A Quick Summary for Your Notes:
+* **GPS** relies on satellites in space acting as precise reference points.
+* It measures distance by seeing **how long** it takes a radio signal to travel from a satellite to your device (using the speed of light).
+* It uses **trilateration** (combining measurements from multiple satellites) to pinpoint your exact coordinates on Earth.
+
+Any questions? No? Great. Class dismissed!",3.6,610,SUCCESS
+Q13,Everyday Technology,How does GPS determine a person's location?,FEW-SHOT PROMPTING,"Definition: GPS (Global Positioning System) determines a person's location by using a network of satellites orbiting the Earth.
+
+Explanation: A device, such as a smartphone, receives signals from at least four different satellites at the same time. It measures the exact time it takes for each signal to arrive to calculate the distance between the device and the satellites. By combining these distances, the system pinpoints the user's exact geographical position on a map.
+
+Example: Using Google Maps to navigate while driving to a new restaurant.",0.99,86,SUCCESS
+Q14,Everyday Technology,How does facial recognition technology work?,BASIC PROMPTING,"Facial recognition technology (FRT) is a category of biometric software that can digitally identify a person by comparing live video or digital images to a database of stored faces. 
+
+While the technology can seem complex, it generally follows a 4-step process: **Detection, Alignment, Extraction, and Matching.**
+
+Here is a step-by-step breakdown of how it works:
+
+---
+
+### Step 1: Detection
+The first step is simply spotting a face in a crowd or image. 
+* If you are taking a photo with your smartphone or walking past a security camera, the software scans the visual frame to locate human faces. 
+* It separates the face from the background and ignores other objects in the frame (like cars, trees, or furniture).
+
+### Step 2: Alignment
+Once a face is detected, the system must center and scale it. 
+* People rarely look directly straight into a camera with a neutral expression. 
+* The software uses geometry to level the face, accounting for head tilt, whether the person is looking up or down, and the angle of the face (profile vs. frontal). This normalizes the image so it can be analyzed.
+
+### Step 3: Feature Extraction (Measurement)
+This is where the core math happens. The system analyzes the unique geometry of the face. 
+* Historically, this involved measuring ""nodal points""—the distance between the eyes, the depth of the eye sockets, the shape of the cheekbones, the length of the nose, and the contour of the jawline.
+* **Modern AI approach:** Today, most advanced systems use **deep learning neural networks**. Instead of just measuring manually defined points, an AI algorithm looks at the entire face and converts visual data into a mathematical formula—a string of numbers known as a **faceprint** (similar to a fingerprint). 
+
+### Step 4: Matching (Recognition)
+The final step is comparing the generated faceprint against a database of known faces. 
+* **1-to-1 Matching (Authentication):** This is used to unlock a smartphone (like Face ID) or verify your identity at passport control. The system takes your live face and compares it to *one* stored reference image (the photo you saved on your phone). It asks: *""Is this the same person?""*
+* **1-to-Many Matching (Identification):** This is used by law enforcement or surveillance systems. The system takes a scanned face and compares it against *thousands or millions* of images in a database. It asks: *""Who is this person?""* The software outputs a list of potential matches, ranked by percentage of similarity (e.g., ""98% match with Subject A"").
+
+---
+
+### The Role of Artificial Intelligence (AI)
+Older facial recognition systems struggled in poor lighting, with beards, glasses, or aging. Modern systems use **Machine Learning** and **Convolutional Neural Networks (CNNs)**. By training the AI on millions of faces of different ethnicities, ages, and in various lighting conditions, the software has learned to recognize faces with incredible accuracy—often surpassing human capability.
+
+### Common Use Cases
+* **Security & Law Enforcement:** Identifying suspects in crowds or matching mugshots.
+* **Consumer Electronics:** Unlocking smartphones and laptops.
+* **Travel & Transportation:** Automated border control (e-gates) and boarding planes using your face instead of a boarding pass.
+* **Finance:** Verifying identity for mobile banking or digital payments.
+
+### Privacy and Ethical Concerns
+Because of its power, facial recognition is heavily debated. Major concerns include:
+* **Mass Surveillance:** Governments tracking citizens' movements without consent.
+* **Bias and Accuracy:** Studies have shown that some algorithms have higher error rates for people of color and women, leading to wrongful accusations.
+* **Consent:** Unlike passwords, you cannot easily change your face if your ""faceprint"" is stolen or leaked in a data breach.",3.41,597,SUCCESS
+Q14,Everyday Technology,How does facial recognition technology work?,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to talk about a piece of technology you likely use every time you unlock your smartphone: **Facial Recognition**. 
+
+At first glance, it feels a bit like magic. Your phone looks at your face for a split second and—*boom*—it unlocks. But as computer scientists, we know there’s no magic involved. It’s just clever math, geometry, and pattern matching.
+
+To understand how it works, let’s break it down into four simple steps: **Detection, Alignment, Measurement, and Matching.**
+
+---
+
+### Step 1: Detection (Where is the face?)
+Before a computer can recognize *whose* face it is, it first has to figure out *if* there is a face in the picture at all. 
+
+Imagine you take a photo of a crowded park. The computer scans the image looking for basic human facial patterns: two eyes, a nose in the middle, and a mouth below it. 
+* **Real-world example:** When you use a camera app and little yellow squares pop up around people's faces, that’s face detection in action.
+
+### Step 2: Alignment (Straightening it out)
+Once the computer finds a face, it prepares the image for analysis. People don't always look straight into the camera. We tilt our heads, wear hats, or stand at an angle. 
+
+The computer uses algorithms to center the face, straighten the eyes horizontally, and adjust for lighting. It's the digital equivalent of making sure someone is sitting up straight and looking at the camera for a school portrait.
+
+### Step 3: Measurement (Finding the ""Faceprint"")
+This is the core of the technology. The computer measures the unique geometry of your face. 
+
+Think back to high school geometry. The computer maps out key landmarks on your face, called **nodes**. These include:
+* The distance between your eyes
+* The depth of your eye sockets
+* The width of your nose
+* The shape of your cheekbones
+* The length of your jawline
+
+By measuring the distances and angles between these points, the computer creates a unique mathematical formula or number sequence. We call this a **faceprint** (much like a fingerprint). 
+* **Analogy:** Imagine stretching a 3D net over your face and recording the exact coordinates of every bump and curve. 
+
+### Step 4: Matching (Who is this?)
+Now that the computer has your faceprint, it compares it to a database of known faces to find a match. 
+
+If your phone is trying to unlock, it compares the faceprint it just scanned of you against the single faceprint stored securely on your device when you set it up. If they match, the phone unlocks. 
+
+If it's a security system at an airport, it might compare one scanned face against millions of photos in a database in a matter of seconds.
+
+---
+
+### A Common Question: Is it foolproof?
+Not quite! Early facial recognition systems could sometimes be tricked by a printed photograph. However, modern systems use **liveness detection**. They might ask you to blink, smile, or turn your head, or they might use infrared light to read the actual 3D contours of your face so a flat photo won't work.
+
+### Summary
+To wrap it up: Facial recognition doesn't actually ""see"" your face the way humans do. It doesn't see your smile, your eye color, or your beautiful smile. Instead, **it translates the unique geometry of your face into a mathematical code and checks it against a database.**
+
+Any questions before we move on to how AI machine learning improves this process?",3.29,583,SUCCESS
+Q14,Everyday Technology,How does facial recognition technology work?,FEW-SHOT PROMPTING,"Definition: Facial recognition technology identifies or verifies a person using their unique facial features.
+
+Explanation: The system first captures an image of a face from a photo or video. It then maps facial landmarks, such as the distance between the eyes and the shape of the jawbone, and compares this data against a database of known faces to find a match.
+
+Example: Unlocking a smartphone using your face (such as Apple's Face ID).",1.03,73,SUCCESS
+Q15,Everyday Technology,Explain how cloud storage works.,BASIC PROMPTING,"At its core, **cloud storage** is a model of computer data storage in which digital data is stored on logical pools accessed via the internet, rather than on your computer’s hard drive or a local physical server. 
+
+Even though cloud data feels ""weightless"" or floating in the sky, it is stored in massive, physical warehouses full of computers called **data centers**.
+
+Here is a step-by-step breakdown of how it works behind the scenes.
+
+---
+
+### 1. The Physical Infrastructure (Data Centers)
+Companies like Google, Amazon, Microsoft, and Dropbox own vast networks of data centers located all over the world. These facilities contain:
+*   **Thousands of servers:** High-powered computers with massive hard drives (often using fast Solid State Drives, or SSDs).
+*   **Redundant power supplies:** Generators and batteries to ensure the servers never turn off.
+*   **Cooling systems:** To prevent the hardware from overheating.
+*   **High-speed internet connections:** To transfer data instantly.
+
+### 2. The Upload (How Your Data Gets There)
+When you save a file to Google Drive, iCloud, or OneDrive, the following happens:
+1.  **Initiation:** Your device (phone, laptop) converts your file (a photo, a document, a video) into digital binary data (1s and 0s).
+2.  **Encryption:** For security, the file is usually scrambled (encrypted) on your device before it leaves.
+3.  **Transmission:** Your device sends the encrypted file over your Wi-Fi or cellular network, through your Internet Service Provider (ISP), and over the internet to the cloud provider's data center.
+4.  **Storage:** The data center’s servers receive the file and write it to a physical hard drive.
+
+### 3. Redundancy and Reliability (Why It Doesn't Get Lost)
+If a physical hard drive in your laptop breaks, your data is gone. Cloud storage solves this through a process called **redundancy**. 
+
+When you upload a single file, the cloud provider doesn't just save it in one place. They often:
+*   **Split the file** into smaller pieces.
+*   **Duplicate the pieces** and store them across *multiple* physical servers, sometimes in completely different geographic regions (e.g., Ohio, Ireland, and Tokyo).
+*   If one server catches fire or breaks down, your file is instantly reassembled from the backup servers without you ever noticing an interruption.
+
+### 4. Access and Synchronization
+When you want to view, edit, or download that file later:
+*   You open an app or log into a website.
+*   The cloud provider authenticates your identity (username, password, two-factor authentication).
+*   The system locates the pieces of your file across its servers, assembles them, decrypts them, and streams them back to your device over the internet.
+*   **Syncing:** If you edit a document on your phone, the cloud service updates the file in the data center, which then pushes the update to your laptop so both devices have the latest version.
+
+---
+
+### The Three Main Types of Cloud Storage
+
+1.  **Public Cloud:** Storage owned and operated by a third-party provider (e.g., Google Drive, Dropbox, Apple iCloud). You share the hardware infrastructure with other users, but your data remains private.
+2.  **Private Cloud:** Storage used exclusively by a single business or organization. It can be physically located at the company's on-site data center or managed by a third party, but the hardware is not shared.
+3.  **Hybrid Cloud:** A combination of public and private clouds. Companies might keep sensitive financial data on a private cloud, but store everyday customer files on a public cloud.
+
+---
+
+### Summary of Benefits
+*   **Accessibility:** You can access your files from any device, anywhere in the world, as long as you have an internet connection.
+*   **Scalability:** You can easily upgrade from 15 GB of free storage to 2 Terabytes with a click of a button, without buying physical hardware.
+*   **Backup and Disaster Recovery:** If your laptop is stolen, dropped in water, or catches fire, your data is safe in the cloud.",3.66,638,SUCCESS
+Q15,Everyday Technology,Explain how cloud storage works.,ROLE-BASED PROMPTING,"Welcome to class, everyone! Please take a seat. 
+
+Today, we are going to talk about a concept you likely use every single day without even realizing it: **Cloud Storage**. 
+
+Whether you’re backing up photos from your smartphone, collaborating on a Google Doc with a classmate, or watching a movie on Netflix, you are using the cloud. 
+
+So, grab your notebooks, and let’s break down how this actually works in plain English.
+
+---
+
+### 1. The Analogy: The Magical Public Locker Room
+
+To understand cloud storage, let’s start by looking at how we used to store digital files. 
+
+Imagine you write an essay on your home computer. That’s like keeping your essay inside your own backpack. If you leave your backpack at home, you can't read your essay at school. To fix this, you copy the essay onto a USB flash drive. Now you can carry the flash drive to school, but what if you lose it? Disaster!
+
+Now, imagine a **magical public locker room** exists. 
+* You walk up to any locker in the world.
+* You open it using a special key (your username and password).
+* You drop your essay inside.
+* Later, you go to a completely different city, open a locker there with your key, and pull your essay right back out.
+
+**Cloud storage is that magical locker room.** 
+
+### 2. What is ""The Cloud,"" Really?
+
+Students often get confused by the word ""cloud."" It sounds fluffy, like it's floating in the sky. 
+
+Let me demystify this: **There is no cloud. It's just someone else's computer.**
+
+When we say your data is ""in the cloud,"" it means your files are actually saved on massive, highly secure computers called **servers**, which are stored in giant warehouses called **data centers**. These data centers are owned by giant tech companies like Google, Microsoft, Amazon, or Apple.
+
+### 3. Step-by-Step: How It Actually Works
+
+Let’s trace what happens when you take a photo on your phone and save it to cloud storage (like iCloud or Google Drive).
+
+1. **You Hit ""Upload"":** You tell your phone to send a photo to the cloud.
+2. **The Internet is the Delivery Truck:** Your phone breaks your photo down into tiny digital packets of data and sends them through your Wi-Fi router, across the internet cables running under the streets (or even via satellite!), straight to the cloud provider's data center.
+3. **Saving on a Hard Drive:** The data center receives your photo and writes it onto a physical hard drive inside one of those giant servers. 
+4. **Redundancy (The Safety Net):** Here is the coolest part. To make sure you never lose your photo, the server doesn't just save it once. It usually copies that exact photo onto *multiple* hard drives in different rooms—or even different cities! If one building loses power, your photo is still safe elsewhere.
+5. **Retrieval:** Next week, you are on your laptop and want to see that photo. You log into your account. The cloud provider instantly finds your photo across thousands of servers, zips it back over the internet, and displays it on your screen. 
+
+### 4. Why Do We Use It? (The Benefits)
+
+As computer scientists, we love cloud storage for three main reasons:
+
+* **Accessibility:** You can access your files from anywhere, on any device, as long as you have an internet connection.
+* **Safety:** If your laptop breaks, gets stolen, or accidentally goes for a swim in the pool, your files are safe because they aren't physically on your laptop.
+* **Convenience:** You don't have to carry around heavy external hard drives or worry about running out of storage space on your phone.
+
+### Summary for your notes:
+Cloud storage takes your digital files and sends them over the internet to be stored on massive, secure physical computers (servers) owned by tech companies. This allows you to access, edit, and protect your data from any device, anywhere in the world.
+
+Are there any questions before we move on to how data is encrypted?",3.75,669,SUCCESS
+Q15,Everyday Technology,Explain how cloud storage works.,FEW-SHOT PROMPTING,"Definition: Cloud storage allows users to save data on remote servers accessed through the internet.
+Explanation: Instead of saving files on your computer's hard drive, your data is sent to large data centers managed by a cloud provider. You can access, edit, and share these files anytime and from any device as long as you have an internet connection.
+Example: Dropbox and Apple iCloud.",1.06,64,SUCCESS
